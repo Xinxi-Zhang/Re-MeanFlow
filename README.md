@@ -27,6 +27,12 @@
 
 We provide a minimalist codebase for Imagenet 64 (pixel space) and 512 (latent space) in this repo, initialized from [EDM2-S](https://github.com/NVlabs/edm2). For simplicity, we will only include 512×512 examples when they are nearly identical to the 64×64 setup.
 
+## SiT / ImageNet 256 development code
+
+The `dev` branch includes the [SiT workflow under `sit/`](sit/README.md):
+real-data MeanFlow and rectified-pair training, recovered hyperparameters,
+launch recipes, pair generation, and the original sampling utilities.
+
 ### 1. Environment setup & Requirement
 
 ```bash

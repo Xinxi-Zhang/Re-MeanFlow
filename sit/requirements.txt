@@ -1,0 +1,18 @@
+# Versions installed in the original torch21dm environment.
+# Install the appropriate PyTorch CUDA build for your machine first.
+torch==2.1.0
+torchvision==0.16.0
+numpy==1.26.4
+accelerate==0.29.2
+timm==0.9.16
+diffusers==0.34.0
+transformers==4.40.2
+huggingface-hub==0.34.4
+scipy==1.13.1
+wandb==0.21.1
+pytorch-fid==0.3.0
+torchdiffeq==0.2.5
+matplotlib==3.9.4
+einops==0.8.2
+Pillow
+tqdm

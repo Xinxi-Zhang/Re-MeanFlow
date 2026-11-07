@@ -1,0 +1,100 @@
+{
+  "source": "Local meanflow working tree, including uncommitted SiT experiments; imported 2026-11-07. These hashes identify the input files before portability edits.",
+  "files": [
+    {
+      "source_file": "sit_models.py",
+      "destination_file": "sit/sit_models.py",
+      "original_sha256": "2fc7cfc2d9e7b90bb2719ce33144029b8f6d5f36697c0f254917dcd7cffb73b3"
+    },
+    {
+      "source_file": "models.py",
+      "destination_file": "sit/models.py",
+      "original_sha256": "a628f6d22db0658652593bda99308ecccc843a708be8aa5741ed8664405fc393"
+    },
+    {
+      "source_file": "meanflow.py",
+      "destination_file": "sit/meanflow.py",
+      "original_sha256": "4ade4191ce851d7e3aeae95c4b0bf26d37585a2105ca7cda75ccd72594b0467e"
+    },
+    {
+      "source_file": "flowmatching.py",
+      "destination_file": "sit/flowmatching.py",
+      "original_sha256": "dee44db690053a39e7bf9dc34435a32064b06b78050411a5786076d544cc5ebf"
+    },
+    {
+      "source_file": "train_rectified.py",
+      "destination_file": "sit/train_rectified.py",
+      "original_sha256": "ffd5ecbdf170e6c952753c9f11ef51c11b37d0842a4cd5dc24a337dad404018b"
+    },
+    {
+      "source_file": "train_rectified_ablation_re.py",
+      "destination_file": "sit/train_rectified_ablation_re.py",
+      "original_sha256": "51883e37abc151b4c7b1730eafba66419ba04b1db3f223995a27e14e07995e15"
+    },
+    {
+      "source_file": "train_fm.py",
+      "destination_file": "sit/train_fm.py",
+      "original_sha256": "d4b5b572a3b11012b6c0ea6f65d0a7b68e8f63080820d36b13bfae46e7d6d6c4"
+    },
+    {
+      "source_file": "train_xinxi.py",
+      "destination_file": "sit/train_xinxi.py",
+      "original_sha256": "eb45671b79f116eaa58e4761df087ac346eb92e60d65f047c9d83d7f8b7793eb"
+    },
+    {
+      "source_file": "rectified_flow.py",
+      "destination_file": "sit/rectified_flow.py",
+      "original_sha256": "e3cbda11c384738173c86fd0699d40ebb9ad12345e20ae63233fec2994378e83"
+    },
+    {
+      "source_file": "rectified_flow_noise.py",
+      "destination_file": "sit/rectified_flow_noise.py",
+      "original_sha256": "20d2ba6c1cf3c3fb5f144dfec9a3b1409c2e57fd2f4bdd499e6dd6056fae8aea"
+    },
+    {
+      "source_file": "eval_fid.py",
+      "destination_file": "sit/eval_fid.py",
+      "original_sha256": "4f5e6c94a5d790998dd6d048422d56d8b0ff7b705f3c52b5559acd3dbf9ecdd2"
+    },
+    {
+      "source_file": "eval_sit_single.py",
+      "destination_file": "sit/eval_sit_single.py",
+      "original_sha256": "6199ea7e04158eeace203e4c23db3fa25065edd2aec225343d48f08a78487f75"
+    },
+    {
+      "source_file": "tools/extract_vae_latent.py",
+      "destination_file": "sit/tools/extract_vae_latent.py",
+      "original_sha256": "20b20cac90444aa63923acb4fa6616b536056e367d1b486004f16b4c5ec5cea2"
+    },
+    {
+      "source_file": "tools/running_logger.py",
+      "destination_file": "sit/tools/running_logger.py",
+      "original_sha256": "a434ea42eef8a2ef73264454ec5b254e65e785ddc8b19991e810286cdac83aa6"
+    },
+    {
+      "source_file": "transport/__init__.py",
+      "destination_file": "sit/transport/__init__.py",
+      "original_sha256": "ba5328496daa67a07dd00aa6be408c4c2591d4f003938c867e139512b7cc8611"
+    },
+    {
+      "source_file": "transport/integrators.py",
+      "destination_file": "sit/transport/integrators.py",
+      "original_sha256": "4bddce847040d5bce411fc02b5b879943c978b30ab30edbcfdd6bd1ce76ddc59"
+    },
+    {
+      "source_file": "transport/path.py",
+      "destination_file": "sit/transport/path.py",
+      "original_sha256": "298ae86a39d84d133cab517ddd25654631446652768c32b3729f6977753e86a1"
+    },
+    {
+      "source_file": "transport/transport.py",
+      "destination_file": "sit/transport/transport.py",
+      "original_sha256": "94409dfe84e80adcabf34743a7432d27dcf36a89f955eeff5649b827da8f2d16"
+    },
+    {
+      "source_file": "transport/utils.py",
+      "destination_file": "sit/transport/utils.py",
+      "original_sha256": "0c2682c0bbf4f56b99abd56627e0b5704ff910a5df56b37b49a9cfeb9aeb21e0"
+    }
+  ]
+}

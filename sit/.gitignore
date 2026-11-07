@@ -1,0 +1,17 @@
+__pycache__/
+*.pyc
+*.pt
+*.pth
+*.ckpt
+*.npy
+*.npz
+*.tar
+*.parquet
+data/
+results/
+pretrained_models/
+wandb/
+.env
+.env.*
+*.log
+
