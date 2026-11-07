@@ -1,0 +1,3893 @@
+{
+  "source_project": "ct_training/consistency training",
+  "reviewed_at": "2026-11-07",
+  "notes": [
+    "Read-only W&B API audit of ct_training/consistency training on 2026-11-07. 211 project runs, 133 SiT runs, 49 SiT runs with numeric FID metrics.",
+    "Best values were calculated from complete scan_history results, not sampled history or the last summary value. Repeated runs retain distinct IDs.",
+    "All SiT FID evaluation configs specify latent_size=32, in_channels=4, sample_num=50000. This is the configured count; historical batch loops may overshoot.",
+    "The epoch metric in these eval runs is a checkpoint filename label. XL values are iteration-style labels; older B/4 values are epoch-style labels. W&B _step is an evaluation-event index, not a training step.",
+    "Evaluation weights w_* are different from training guidance w/w_pi. The best XL guided-resume run was evaluated at w=1.0; its matching training config has w=0.2 and w_pi=2.5.",
+    "The matched real-data XL_init run used train_xinxi.py, not the current train_rectified.py baseline. Matching eval and train runs uses exp_name, results_dir, and architecture; it is not a cryptographic checkpoint match.",
+    "Historical train_rectified.py snapshots differ from the current working tree, which replaces paired noise. Copying the current script does not by itself reproduce these historical rectified runs.",
+    "No plain/pretrained SiT-XL/2 multi-step FID evaluation was found in this project. The plain flow-matching baseline with a matching evaluation is SiT-B/4.",
+    "AB_MF, AB_RE and synthetic_2M were not found in this specific project. The checkpoint configurations previously recovered for them are a separate, later source of evidence.",
+    "Run termination states are retained; an interrupted training run can still have a separate finished evaluation. These are recorded metrics, not newly reproduced results."
+  ],
+  "runs": [
+    {
+      "id": "mio64a27",
+      "name": "Sit_B4_lognorm_eval",
+      "url": "https://forge.coreweave.com/wandb/ct_training/consistency%20training/runs/mio64a27",
+      "config": {
+        "model": "SiT-B/4",
+        "exp_name": "Sit_B4_lognorm",
+        "exp_group": "meanflow_eval",
+        "model_type": "sit",
+        "sample_method": "sit",
+        "vae": "ema",
+        "latent_size": 32,
+        "in_channels": 4,
+        "num_classes": 1000,
+        "global_batch_size": 128,
+        "t_r_schedule": "uniform",
+        "p_mean": -0.4,
+        "p_std": 0.1,
+        "p": 2,
+        "consistency_ratio": 0.25,
+        "sample_num": 50000,
+        "ws": [
+          1,
+          1.5,
+          3
+        ],
+        "global_seed": 0
+      },
+      "history": [
+        {
+          "_step": 0,
+          "w_3.0_fid": 51.137196091553506,
+          "epoch": 10,
+          "w_1.0_fid": 105.67944251569287,
+          "w_1.5_fid": 86.22062409757802,
+          "_timestamp": 1752192920.6157591
+        },
+        {
+          "_step": 1,
+          "w_3.0_fid": 24.667620418757565,
+          "epoch": 20,
+          "w_1.0_fid": 80.83198852617875,
+          "w_1.5_fid": 56.13126874044235,
+          "_timestamp": 1752203126.2931185
+        },
+        {
+          "_step": 2,
+          "w_3.0_fid": 16.21712791023259,
+          "epoch": 30,
+          "w_1.0_fid": 69.50248008000091,
+          "w_1.5_fid": 43.34792563276096,
+          "_timestamp": 1752213173.6194217
+        },
+        {
+          "_step": 3,
+          "w_3.0_fid": 12.74619645602786,
+          "epoch": 40,
+          "w_1.0_fid": 63.85521388260446,
+          "w_1.5_fid": 36.49746354204626,
+          "_timestamp": 1752223206.6884634
+        },
+        {
+          "_step": 4,
+          "w_3.0_fid": 10.941965704669599,
+          "epoch": 50,
+          "w_1.0_fid": 59.60876123950669,
+          "w_1.5_fid": 31.94016733461831,
+          "_timestamp": 1752233170.614025
+        },
+        {
+          "_step": 5,
+          "w_3.0_fid": 9.857833674781773,
+          "epoch": 60,
+          "w_1.0_fid": 56.69779965965523,
+          "w_1.5_fid": 28.85767628460377,
+          "_timestamp": 1752243161.64299
+        },
+        {
+          "_step": 6,
+          "w_3.0_fid": 9.32677943550334,
+          "epoch": 70,
+          "w_1.0_fid": 53.91779277170053,
+          "w_1.5_fid": 26.118388277045824,
+          "_timestamp": 1752253150.451705
+        },
+        {
+          "_step": 7,
+          "w_3.0_fid": 9.01633504563398,
+          "epoch": 80,
+          "w_1.0_fid": 51.6893352024822,
+          "w_1.5_fid": 24.49691728305862,
+          "_timestamp": 1752263207.1439826
+        }
+      ]
+    },
+    {
+      "id": "l7y826a7",
+      "name": "meanflow_B4_w1.0_lognorm_sit_eval",
+      "url": "https://forge.coreweave.com/wandb/ct_training/consistency%20training/runs/l7y826a7",
+      "config": {
+        "model": "SiT-B/4",
+        "exp_name": "meanflow_B4_w1.0_lognorm_sit",
+        "exp_group": "meanflow_eval",
+        "model_type": "meanflow",
+        "sample_method": "meanflow",
+        "vae": "ema",
+        "latent_size": 32,
+        "in_channels": 4,
+        "num_classes": 1000,
+        "global_batch_size": 128,
+        "t_r_schedule": "uniform",
+        "p_mean": -0.4,
+        "p_std": 0.1,
+        "p": 2,
+        "consistency_ratio": 0.25,
+        "sample_num": 50000,
+        "ws": [
+          1,
+          1.5,
+          3
+        ],
+        "global_seed": 0
+      },
+      "history": [
+        {
+          "w_1.0_fid": 115.68907225078226,
+          "w_3.0_fid": 85.02250106455392,
+          "_timestamp": 1752187228.3995862,
+          "_step": 0,
+          "epoch": 10,
+          "w_1.5_fid": 95.10428298056615
+        },
+        {
+          "w_1.0_fid": 91.58702706527595,
+          "w_3.0_fid": 80.62714219278439,
+          "_timestamp": 1752190577.8329825,
+          "_step": 1,
+          "epoch": 20,
+          "w_1.5_fid": 72.41952040228875
+        },
+        {
+          "w_1.0_fid": 81.33089077337695,
+          "w_3.0_fid": 80.15494099033299,
+          "_timestamp": 1752193927.024419,
+          "_step": 2,
+          "epoch": 30,
+          "w_1.5_fid": 63.69218793616551
+        },
+        {
+          "w_1.0_fid": 75.37363364898249,
+          "w_3.0_fid": 79.64107542392117,
+          "_timestamp": 1752197275.050492,
+          "_step": 3,
+          "epoch": 40,
+          "w_1.5_fid": 58.61345567229938
+        },
+        {
+          "w_1.0_fid": 71.07006384584645,
+          "w_3.0_fid": 78.95808584732879,
+          "_timestamp": 1752200625.5326583,
+          "_step": 4,
+          "epoch": 50,
+          "w_1.5_fid": 55.15067356480023
+        },
+        {
+          "w_1.0_fid": 67.77206668649222,
+          "w_3.0_fid": 78.18611191733032,
+          "_timestamp": 1752203975.1465933,
+          "_step": 5,
+          "epoch": 60,
+          "w_1.5_fid": 52.32677486475768
+        },
+        {
+          "w_1.0_fid": 64.29811451957295,
+          "w_3.0_fid": 78.20670987611783,
+          "_timestamp": 1752207322.428926,
+          "_step": 6,
+          "epoch": 70,
+          "w_1.5_fid": 49.61025539947644
+        },
+        {
+          "w_1.0_fid": 61.89061510835444,
+          "w_3.0_fid": 77.19785102651934,
+          "_timestamp": 1752210670.6261885,
+          "_step": 7,
+          "epoch": 80,
+          "w_1.5_fid": 48.20810996619326
+        }
+      ]
+    },
+    {
+      "id": "v7hgwsli",
+      "name": "Sit_B4_lognorm_eval_randomw",
+      "url": "https://forge.coreweave.com/wandb/ct_training/consistency%20training/runs/v7hgwsli",
+      "config": {
+        "model": "SiT-B/4",
+        "exp_name": "Sit_B4_lognorm",
+        "exp_group": "meanflow_eval",
+        "model_type": "sit",
+        "sample_method": "sit",
+        "vae": "ema",
+        "latent_size": 32,
+        "in_channels": 4,
+        "num_classes": 1000,
+        "global_batch_size": 128,
+        "t_r_schedule": "uniform",
+        "p_mean": -0.4,
+        "p_std": 0.1,
+        "p": 2,
+        "consistency_ratio": 0.25,
+        "sample_num": 50000,
+        "ws": [
+          3
+        ],
+        "global_seed": 0
+      },
+      "history": [
+        {
+          "_step": 0,
+          "epoch": 80,
+          "w_3.0_fid": 11.407778264523586,
+          "_timestamp": 1752344804.909464
+        }
+      ]
+    },
+    {
+      "id": "ufj8irv4",
+      "name": "Sit_B4_lognorm_1000_eval",
+      "url": "https://forge.coreweave.com/wandb/ct_training/consistency%20training/runs/ufj8irv4",
+      "config": {
+        "model": "SiT-B/4",
+        "exp_name": "Sit_B4_lognorm_1000",
+        "exp_group": "meanflow_eval",
+        "model_type": "sit",
+        "sample_method": "sit",
+        "vae": "ema",
+        "latent_size": 32,
+        "in_channels": 4,
+        "num_classes": 1000,
+        "global_batch_size": 512,
+        "t_r_schedule": "uniform",
+        "p_mean": -0.4,
+        "p_std": 0.1,
+        "p": 2,
+        "consistency_ratio": 0.25,
+        "sample_num": 50000,
+        "ws": [
+          1,
+          1.5,
+          3
+        ],
+        "global_seed": 0
+      },
+      "history": [
+        {
+          "w_1.0_fid": 34.162049630910246,
+          "w_1.5_fid": 10.561993454388698,
+          "_step": 0,
+          "_timestamp": 1753569640.951475,
+          "epoch": 500,
+          "w_3.0_fid": 8.905010991928918
+        },
+        {
+          "w_1.0_fid": 32.8159974543172,
+          "w_1.5_fid": 9.798400862833091,
+          "_step": 1,
+          "_timestamp": 1753572352.828911,
+          "epoch": 600,
+          "w_3.0_fid": 9.299403627872266
+        },
+        {
+          "w_1.0_fid": 31.849584445603455,
+          "w_1.5_fid": 9.382330441965564,
+          "_step": 2,
+          "_timestamp": 1753575076.5278904,
+          "epoch": 700,
+          "w_3.0_fid": 9.400457778427608
+        },
+        {
+          "w_1.0_fid": 31.075484016172197,
+          "w_1.5_fid": 9.050119749463931,
+          "_step": 3,
+          "_timestamp": 1753577789.5663416,
+          "epoch": 800,
+          "w_3.0_fid": 9.151031325616941
+        },
+        {
+          "w_1.0_fid": 30.412496762161595,
+          "w_1.5_fid": 8.576603382058693,
+          "_step": 4,
+          "_timestamp": 1753580535.5086088,
+          "epoch": 900,
+          "w_3.0_fid": 9.461730761128365
+        },
+        {
+          "w_1.0_fid": 30.27787278333949,
+          "w_1.5_fid": 8.516708496025672,
+          "_step": 5,
+          "_timestamp": 1753583278.8558016,
+          "epoch": 1000,
+          "w_3.0_fid": 9.53558929462082
+        }
+      ]
+    },
+    {
+      "id": "k6xr0123",
+      "name": "B4_w1.0_01_eval",
+      "url": "https://forge.coreweave.com/wandb/ct_training/consistency%20training/runs/k6xr0123",
+      "config": {
+        "model": "SiT-B/4",
+        "exp_name": "B4_w1.0_01",
+        "exp_group": "meanflow_eval",
+        "model_type": "meanflow",
+        "sample_method": "meanflow",
+        "vae": "ema",
+        "latent_size": 32,
+        "in_channels": 4,
+        "num_classes": 1000,
+        "global_batch_size": 256,
+        "t_r_schedule": "uniform",
+        "p_mean": -0.4,
+        "p_std": 0.1,
+        "p": 2,
+        "consistency_ratio": 0.25,
+        "sample_num": 50000,
+        "ws": [
+          1
+        ],
+        "global_seed": 0
+      },
+      "history": [
+        {
+          "w_1.0_fid": 586.2040449362408,
+          "_timestamp": 1753567861.6623352,
+          "_step": 0,
+          "epoch": 10
+        },
+        {
+          "w_1.0_fid": 190.8818440955618,
+          "_timestamp": 1753568025.1792653,
+          "_step": 1,
+          "epoch": 20
+        },
+        {
+          "w_1.0_fid": 126.25316859685898,
+          "_timestamp": 1753568189.1508706,
+          "_step": 2,
+          "epoch": 30
+        },
+        {
+          "w_1.0_fid": 105.64639503895091,
+          "_timestamp": 1753568353.639918,
+          "_step": 3,
+          "epoch": 40
+        },
+        {
+          "w_1.0_fid": 94.8608711010412,
+          "_timestamp": 1753568517.8338704,
+          "_step": 4,
+          "epoch": 50
+        },
+        {
+          "w_1.0_fid": 87.93328895677985,
+          "_timestamp": 1753568682.8437226,
+          "_step": 5,
+          "epoch": 60
+        },
+        {
+          "w_1.0_fid": 83.5956228126202,
+          "_timestamp": 1753568847.2668667,
+          "_step": 6,
+          "epoch": 70
+        },
+        {
+          "w_1.0_fid": 79.80705258680916,
+          "_timestamp": 1753569012.0186844,
+          "_step": 7,
+          "epoch": 80
+        }
+      ]
+    },
+    {
+      "id": "9vr6dj4m",
+      "name": "B4_w1.0_5_eval",
+      "url": "https://forge.coreweave.com/wandb/ct_training/consistency%20training/runs/9vr6dj4m",
+      "config": {
+        "model": "SiT-B/4",
+        "exp_name": "B4_w1.0_5",
+        "exp_group": "meanflow_eval",
+        "model_type": "meanflow",
+        "sample_method": "meanflow",
+        "vae": "ema",
+        "latent_size": 32,
+        "in_channels": 4,
+        "num_classes": 1000,
+        "global_batch_size": 256,
+        "t_r_schedule": "uniform",
+        "p_mean": -0.4,
+        "p_std": 0.1,
+        "p": 2,
+        "consistency_ratio": 0.25,
+        "sample_num": 50000,
+        "ws": [
+          1
+        ],
+        "global_seed": 0
+      },
+      "history": [
+        {
+          "epoch": 10,
+          "w_1.0_fid": 566.9319860558626,
+          "_timestamp": 1753570646.7993228,
+          "_step": 0
+        },
+        {
+          "epoch": 20,
+          "w_1.0_fid": 186.2716206616679,
+          "_timestamp": 1753570810.1590247,
+          "_step": 1
+        },
+        {
+          "epoch": 30,
+          "w_1.0_fid": 122.74450107948098,
+          "_timestamp": 1753570974.1300392,
+          "_step": 2
+        },
+        {
+          "epoch": 40,
+          "w_1.0_fid": 102.82464763303176,
+          "_timestamp": 1753571137.6738737,
+          "_step": 3
+        },
+        {
+          "epoch": 50,
+          "w_1.0_fid": 93.30948353181822,
+          "_timestamp": 1753571301.2780871,
+          "_step": 4
+        },
+        {
+          "epoch": 60,
+          "w_1.0_fid": 87.02899309464857,
+          "_timestamp": 1753571464.9220717,
+          "_step": 5
+        },
+        {
+          "epoch": 70,
+          "w_1.0_fid": 81.59970405166837,
+          "_timestamp": 1753571628.6506357,
+          "_step": 6
+        },
+        {
+          "epoch": 80,
+          "w_1.0_fid": 78.0397880621,
+          "_timestamp": 1753571788.6293845,
+          "_step": 7
+        }
+      ]
+    },
+    {
+      "id": "hf14xw3s",
+      "name": "B4_large_bs_eval",
+      "url": "https://forge.coreweave.com/wandb/ct_training/consistency%20training/runs/hf14xw3s",
+      "config": {
+        "model": "SiT-B/4",
+        "exp_name": "B4_large_bs",
+        "exp_group": "meanflow_eval",
+        "model_type": "meanflow",
+        "sample_method": "meanflow",
+        "vae": "ema",
+        "latent_size": 32,
+        "in_channels": 4,
+        "num_classes": 1000,
+        "global_batch_size": 256,
+        "t_r_schedule": "uniform",
+        "p_mean": -0.4,
+        "p_std": 0.1,
+        "p": 2,
+        "consistency_ratio": 0.25,
+        "sample_num": 50000,
+        "ws": [
+          1
+        ],
+        "global_seed": 0
+      },
+      "history": [
+        {
+          "w_1.0_fid": 567.5075231678236,
+          "_timestamp": 1753716764.4202232,
+          "_step": 0,
+          "epoch": 10
+        },
+        {
+          "w_1.0_fid": 189.3615685085997,
+          "_timestamp": 1753716928.966835,
+          "_step": 1,
+          "epoch": 20
+        },
+        {
+          "w_1.0_fid": 126.80139582976204,
+          "_timestamp": 1753717093.6269708,
+          "_step": 2,
+          "epoch": 30
+        },
+        {
+          "w_1.0_fid": 105.24530614333594,
+          "_timestamp": 1753717258.731732,
+          "_step": 3,
+          "epoch": 40
+        },
+        {
+          "w_1.0_fid": 94.91523605839012,
+          "_timestamp": 1753717424.5679533,
+          "_step": 4,
+          "epoch": 50
+        },
+        {
+          "w_1.0_fid": 88.5891852334683,
+          "_timestamp": 1753717589.0851495,
+          "_step": 5,
+          "epoch": 60
+        },
+        {
+          "w_1.0_fid": 83.58306979496103,
+          "_timestamp": 1753717753.7699013,
+          "_step": 6,
+          "epoch": 70
+        },
+        {
+          "w_1.0_fid": 79.60861031484097,
+          "_timestamp": 1753717918.5829866,
+          "_step": 7,
+          "epoch": 80
+        }
+      ]
+    },
+    {
+      "id": "7qjreclq",
+      "name": "B4_vct_1_eval",
+      "url": "https://forge.coreweave.com/wandb/ct_training/consistency%20training/runs/7qjreclq",
+      "config": {
+        "model": "SiT-B/4",
+        "exp_name": "B4_vct_1",
+        "exp_group": "meanflow_eval",
+        "model_type": "meanflow",
+        "sample_method": "meanflow",
+        "vae": "ema",
+        "latent_size": 32,
+        "in_channels": 4,
+        "num_classes": 1000,
+        "global_batch_size": 512,
+        "t_r_schedule": "uniform",
+        "p_mean": -0.4,
+        "p_std": 0.1,
+        "p": 2,
+        "consistency_ratio": 0.25,
+        "sample_num": 50000,
+        "ws": [
+          1
+        ],
+        "global_seed": 0
+      },
+      "history": [
+        {
+          "epoch": 10,
+          "w_1.0_fid": 585.9044848168436,
+          "_timestamp": 1753805346.8099003,
+          "_step": 0
+        },
+        {
+          "epoch": 20,
+          "w_1.0_fid": 247.9948185497247,
+          "_timestamp": 1753805533.047212,
+          "_step": 1
+        },
+        {
+          "epoch": 30,
+          "w_1.0_fid": 148.58367663893767,
+          "_timestamp": 1753805718.7627993,
+          "_step": 2
+        },
+        {
+          "epoch": 40,
+          "w_1.0_fid": 122.6019472165371,
+          "_timestamp": 1753805905.1892977,
+          "_step": 3
+        },
+        {
+          "epoch": 50,
+          "w_1.0_fid": 109.75230489052967,
+          "_timestamp": 1753806099.562761,
+          "_step": 4
+        },
+        {
+          "epoch": 60,
+          "w_1.0_fid": 103.07695381988628,
+          "_timestamp": 1753806294.2911725,
+          "_step": 5
+        },
+        {
+          "epoch": 70,
+          "w_1.0_fid": 98.0154622194342,
+          "_timestamp": 1753806490.5712485,
+          "_step": 6
+        },
+        {
+          "epoch": 80,
+          "w_1.0_fid": 94.22846700657846,
+          "_timestamp": 1753806685.7556942,
+          "_step": 7
+        }
+      ]
+    },
+    {
+      "id": "1r064g3o",
+      "name": "B4_sample_posterior_eval",
+      "url": "https://forge.coreweave.com/wandb/ct_training/consistency%20training/runs/1r064g3o",
+      "config": {
+        "model": "SiT-B/4",
+        "exp_name": "B4_sample_posterior",
+        "exp_group": "meanflow_eval",
+        "model_type": "meanflow",
+        "sample_method": "meanflow",
+        "vae": "ema",
+        "latent_size": 32,
+        "in_channels": 4,
+        "num_classes": 1000,
+        "global_batch_size": 512,
+        "t_r_schedule": "uniform",
+        "p_mean": -0.4,
+        "p_std": 0.1,
+        "p": 2,
+        "consistency_ratio": 0.25,
+        "sample_num": 50000,
+        "ws": [
+          1
+        ],
+        "global_seed": 0
+      },
+      "history": [
+        {
+          "w_1.0_fid": 503.2018036699458,
+          "_timestamp": 1753806319.3852227,
+          "_step": 0,
+          "epoch": 10
+        },
+        {
+          "w_1.0_fid": 203.2056002106251,
+          "_timestamp": 1753806503.0983124,
+          "_step": 1,
+          "epoch": 20
+        },
+        {
+          "w_1.0_fid": 130.15150363458997,
+          "_timestamp": 1753806696.006591,
+          "_step": 2,
+          "epoch": 30
+        },
+        {
+          "w_1.0_fid": 106.44608705322457,
+          "_timestamp": 1753806889.2482102,
+          "_step": 3,
+          "epoch": 40
+        },
+        {
+          "w_1.0_fid": 95.73874489776307,
+          "_timestamp": 1753807083.207035,
+          "_step": 4,
+          "epoch": 50
+        },
+        {
+          "w_1.0_fid": 89.30200121562376,
+          "_timestamp": 1753807277.3112001,
+          "_step": 5,
+          "epoch": 60
+        },
+        {
+          "w_1.0_fid": 84.55097961061898,
+          "_timestamp": 1753807470.4128907,
+          "_step": 6,
+          "epoch": 70
+        },
+        {
+          "w_1.0_fid": 80.79155281533053,
+          "_timestamp": 1753807664.2276804,
+          "_step": 7,
+          "epoch": 80
+        }
+      ]
+    },
+    {
+      "id": "3wemtars",
+      "name": "B4_diff_r_eval",
+      "url": "https://forge.coreweave.com/wandb/ct_training/consistency%20training/runs/3wemtars",
+      "config": {
+        "model": "SiT-B/4",
+        "exp_name": "B4_diff_r",
+        "exp_group": "meanflow_eval",
+        "model_type": "meanflow",
+        "sample_method": "meanflow",
+        "vae": "ema",
+        "latent_size": 32,
+        "in_channels": 4,
+        "num_classes": 1000,
+        "global_batch_size": 512,
+        "t_r_schedule": "uniform",
+        "p_mean": -0.4,
+        "p_std": 0.1,
+        "p": 2,
+        "consistency_ratio": 0.25,
+        "sample_num": 50000,
+        "ws": [
+          1
+        ],
+        "global_seed": 0
+      },
+      "history": [
+        {
+          "_step": 0,
+          "epoch": 10,
+          "w_1.0_fid": 576.196676063794,
+          "_timestamp": 1753892335.712213
+        },
+        {
+          "_step": 1,
+          "epoch": 20,
+          "w_1.0_fid": 226.60196313820938,
+          "_timestamp": 1753892640.6269028
+        },
+        {
+          "_step": 2,
+          "epoch": 30,
+          "w_1.0_fid": 134.1417150922262,
+          "_timestamp": 1753892945.2546964
+        },
+        {
+          "_step": 3,
+          "epoch": 40,
+          "w_1.0_fid": 107.77597424377177,
+          "_timestamp": 1753893247.7144072
+        },
+        {
+          "_step": 4,
+          "epoch": 50,
+          "w_1.0_fid": 95.95241803344715,
+          "_timestamp": 1753893553.6812909
+        },
+        {
+          "_step": 5,
+          "epoch": 60,
+          "w_1.0_fid": 88.45361166011753,
+          "_timestamp": 1753893857.7833178
+        },
+        {
+          "_step": 6,
+          "epoch": 70,
+          "w_1.0_fid": 83.86339290451491,
+          "_timestamp": 1753894162.298563
+        },
+        {
+          "_step": 7,
+          "epoch": 80,
+          "w_1.0_fid": 79.91523923732194,
+          "_timestamp": 1753894466.9581423
+        }
+      ]
+    },
+    {
+      "id": "zs53cg5a",
+      "name": "B4_one_pass_eval",
+      "url": "https://forge.coreweave.com/wandb/ct_training/consistency%20training/runs/zs53cg5a",
+      "config": {
+        "model": "SiT-B/4",
+        "exp_name": "B4_one_pass",
+        "exp_group": "meanflow_eval",
+        "model_type": "meanflow",
+        "sample_method": "meanflow",
+        "vae": "ema",
+        "latent_size": 32,
+        "in_channels": 4,
+        "num_classes": 1000,
+        "global_batch_size": 512,
+        "t_r_schedule": "uniform",
+        "p_mean": -0.4,
+        "p_std": 0.1,
+        "p": 2,
+        "consistency_ratio": 0.25,
+        "sample_num": 50000,
+        "ws": [
+          1
+        ],
+        "global_seed": 0
+      },
+      "history": [
+        {
+          "_step": 0,
+          "epoch": 10,
+          "w_1.0_fid": 568.6191590017174,
+          "_timestamp": 1753980419.1620188
+        },
+        {
+          "_step": 1,
+          "epoch": 20,
+          "w_1.0_fid": 212.78275838065747,
+          "_timestamp": 1753980716.824412
+        },
+        {
+          "_step": 2,
+          "epoch": 30,
+          "w_1.0_fid": 130.1238819168778,
+          "_timestamp": 1753981013.2628427
+        },
+        {
+          "_step": 3,
+          "epoch": 40,
+          "w_1.0_fid": 102.74575740877009,
+          "_timestamp": 1753981309.8657053
+        },
+        {
+          "_step": 4,
+          "epoch": 50,
+          "w_1.0_fid": 92.42436413187909,
+          "_timestamp": 1753981607.2156022
+        },
+        {
+          "_step": 5,
+          "epoch": 60,
+          "w_1.0_fid": 84.72515893470745,
+          "_timestamp": 1753981904.2520154
+        },
+        {
+          "_step": 6,
+          "epoch": 70,
+          "w_1.0_fid": 80.18830118403577,
+          "_timestamp": 1753982201.5421321
+        },
+        {
+          "_step": 7,
+          "epoch": 80,
+          "w_1.0_fid": 76.74604153057822,
+          "_timestamp": 1753982498.4832408
+        }
+      ]
+    },
+    {
+      "id": "hzesqnge",
+      "name": "B4_midtt_eval",
+      "url": "https://forge.coreweave.com/wandb/ct_training/consistency%20training/runs/hzesqnge",
+      "config": {
+        "model": "SiT-B/4",
+        "exp_name": "B4_midtt",
+        "exp_group": "meanflow_eval",
+        "model_type": "meanflow",
+        "sample_method": "meanflow",
+        "vae": "ema",
+        "latent_size": 32,
+        "in_channels": 4,
+        "num_classes": 1000,
+        "global_batch_size": 512,
+        "t_r_schedule": "uniform",
+        "p_mean": -0.4,
+        "p_std": 0.1,
+        "p": 2,
+        "consistency_ratio": 0.25,
+        "sample_num": 50000,
+        "ws": [
+          1
+        ],
+        "global_seed": 0
+      },
+      "history": [
+        {
+          "_step": 0,
+          "epoch": 10,
+          "w_1.0_fid": 519.4878486916257,
+          "_timestamp": 1754160733.8887324
+        },
+        {
+          "_step": 1,
+          "epoch": 20,
+          "w_1.0_fid": 205.33920603663677,
+          "_timestamp": 1754161042.4198475
+        },
+        {
+          "_step": 2,
+          "epoch": 30,
+          "w_1.0_fid": 142.30181628568994,
+          "_timestamp": 1754161348.4813569
+        },
+        {
+          "_step": 3,
+          "epoch": 40,
+          "w_1.0_fid": 118.53793847258726,
+          "_timestamp": 1754161656.1352053
+        },
+        {
+          "_step": 4,
+          "epoch": 50,
+          "w_1.0_fid": 107.59737101110846,
+          "_timestamp": 1754161961.7776887
+        },
+        {
+          "_step": 5,
+          "epoch": 60,
+          "w_1.0_fid": 99.75406561551847,
+          "_timestamp": 1754162268.1964688
+        },
+        {
+          "_step": 6,
+          "epoch": 70,
+          "w_1.0_fid": 94.5171223921489,
+          "_timestamp": 1754162577.3644395
+        },
+        {
+          "_step": 7,
+          "epoch": 80,
+          "w_1.0_fid": 90.42559118178144,
+          "_timestamp": 1754162885.6067176
+        }
+      ]
+    },
+    {
+      "id": "fbczqn61",
+      "name": "B4_rectified_eval",
+      "url": "https://forge.coreweave.com/wandb/ct_training/consistency%20training/runs/fbczqn61",
+      "config": {
+        "model": "SiT-B/4",
+        "exp_name": "B4_rectified",
+        "exp_group": "meanflow_eval",
+        "model_type": "meanflow",
+        "sample_method": "meanflow",
+        "vae": "ema",
+        "latent_size": 32,
+        "in_channels": 4,
+        "num_classes": 1000,
+        "global_batch_size": 512,
+        "t_r_schedule": "uniform",
+        "p_mean": -0.4,
+        "p_std": 0.1,
+        "p": 2,
+        "consistency_ratio": 0.25,
+        "sample_num": 50000,
+        "ws": [
+          1
+        ],
+        "global_seed": 0
+      },
+      "history": [
+        {
+          "w_1.0_fid": 486.91337218169497,
+          "_timestamp": 1754337130.6595616,
+          "_step": 0,
+          "epoch": 10
+        },
+        {
+          "w_1.0_fid": 205.35652277229082,
+          "_timestamp": 1754337431.181921,
+          "_step": 1,
+          "epoch": 20
+        },
+        {
+          "w_1.0_fid": 129.78385974216133,
+          "_timestamp": 1754337730.1866567,
+          "_step": 2,
+          "epoch": 30
+        },
+        {
+          "w_1.0_fid": 102.41985229849115,
+          "_timestamp": 1754338030.387839,
+          "_step": 3,
+          "epoch": 40
+        },
+        {
+          "w_1.0_fid": 89.82044643186941,
+          "_timestamp": 1754338329.6080031,
+          "_step": 4,
+          "epoch": 50
+        },
+        {
+          "w_1.0_fid": 80.13826952165698,
+          "_timestamp": 1754338630.3300025,
+          "_step": 5,
+          "epoch": 60
+        },
+        {
+          "w_1.0_fid": 75.24405035159214,
+          "_timestamp": 1754338930.7189837,
+          "_step": 6,
+          "epoch": 70
+        },
+        {
+          "w_1.0_fid": 71.6817020841305,
+          "_timestamp": 1754339231.0205264,
+          "_step": 7,
+          "epoch": 80
+        }
+      ]
+    },
+    {
+      "id": "4smbq6b9",
+      "name": "B4_converge_eval",
+      "url": "https://forge.coreweave.com/wandb/ct_training/consistency%20training/runs/4smbq6b9",
+      "config": {
+        "model": "SiT-B/4",
+        "exp_name": "B4_converge",
+        "exp_group": "meanflow_eval",
+        "model_type": "meanflow",
+        "sample_method": "meanflow",
+        "vae": "ema",
+        "latent_size": 32,
+        "in_channels": 4,
+        "num_classes": 1000,
+        "global_batch_size": 512,
+        "t_r_schedule": "uniform",
+        "p_mean": -0.4,
+        "p_std": 0.1,
+        "p": 2,
+        "consistency_ratio": 0.25,
+        "delta_t": true,
+        "sample_num": 50000,
+        "ws": [
+          1
+        ],
+        "global_seed": 0
+      },
+      "history": [
+        {
+          "_step": 0,
+          "epoch": 100,
+          "w_1.0_fid": 62.42756630834947,
+          "_timestamp": 1754410919.774923
+        },
+        {
+          "_step": 1,
+          "epoch": 200,
+          "w_1.0_fid": 54.949321059658416,
+          "_timestamp": 1754411105.0726137
+        },
+        {
+          "_step": 2,
+          "epoch": 300,
+          "w_1.0_fid": 52.029186736697056,
+          "_timestamp": 1754411297.6444304
+        },
+        {
+          "_step": 3,
+          "epoch": 400,
+          "w_1.0_fid": 50.22995118409398,
+          "_timestamp": 1754411491.4233959
+        },
+        {
+          "_step": 4,
+          "epoch": 500,
+          "w_1.0_fid": 48.233909650013686,
+          "_timestamp": 1754411684.5539587
+        }
+      ]
+    },
+    {
+      "id": "kp95xdx2",
+      "name": "B4_rectified_converged_eval",
+      "url": "https://forge.coreweave.com/wandb/ct_training/consistency%20training/runs/kp95xdx2",
+      "config": {
+        "model": "SiT-B/4",
+        "exp_name": "B4_rectified_converged",
+        "exp_group": "meanflow_eval",
+        "model_type": "meanflow",
+        "sample_method": "meanflow",
+        "vae": "ema",
+        "latent_size": 32,
+        "in_channels": 4,
+        "num_classes": 1000,
+        "global_batch_size": 512,
+        "t_r_schedule": "uniform",
+        "p_mean": -0.4,
+        "p_std": 0.1,
+        "p": 2,
+        "consistency_ratio": 0.25,
+        "delta_t": true,
+        "sample_num": 50000,
+        "ws": [
+          1
+        ],
+        "global_seed": 0
+      },
+      "history": [
+        {
+          "w_1.0_fid": 44.2022319496632,
+          "_timestamp": 1754413877.9908476,
+          "_step": 0,
+          "epoch": 120
+        }
+      ]
+    },
+    {
+      "id": "b5jxj0ae",
+      "name": "B4_rectified_converged_eval",
+      "url": "https://forge.coreweave.com/wandb/ct_training/consistency%20training/runs/b5jxj0ae",
+      "config": {
+        "model": "SiT-B/4",
+        "exp_name": "B4_rectified_converged",
+        "exp_group": "meanflow_eval",
+        "model_type": "meanflow",
+        "sample_method": "meanflow",
+        "vae": "ema",
+        "latent_size": 32,
+        "in_channels": 4,
+        "num_classes": 1000,
+        "global_batch_size": 512,
+        "t_r_schedule": "uniform",
+        "p_mean": -0.4,
+        "p_std": 0.1,
+        "p": 2,
+        "consistency_ratio": 0.25,
+        "delta_t": true,
+        "sample_num": 50000,
+        "ws": [
+          1
+        ],
+        "global_seed": 0
+      },
+      "history": [
+        {
+          "epoch": 280,
+          "w_1.0_fid": 42.711680159815046,
+          "_timestamp": 1754498897.2044718,
+          "_step": 0
+        }
+      ]
+    },
+    {
+      "id": "k5itt0jo",
+      "name": "B4_converge_eval",
+      "url": "https://forge.coreweave.com/wandb/ct_training/consistency%20training/runs/k5itt0jo",
+      "config": {
+        "model": "SiT-B/4",
+        "exp_name": "B4_converge",
+        "exp_group": "meanflow_eval",
+        "model_type": "meanflow",
+        "sample_method": "meanflow",
+        "vae": "ema",
+        "latent_size": 32,
+        "in_channels": 4,
+        "num_classes": 1000,
+        "global_batch_size": 512,
+        "t_r_schedule": "uniform",
+        "p_mean": -0.4,
+        "p_std": 0.1,
+        "p": 2,
+        "consistency_ratio": 0.25,
+        "delta_t": true,
+        "sample_num": 50000,
+        "ws": [
+          1
+        ],
+        "global_seed": 0
+      },
+      "history": [
+        {
+          "epoch": 400,
+          "w_1.0_fid": 50.11846313048608,
+          "_timestamp": 1754499076.4252322,
+          "_step": 0
+        },
+        {
+          "epoch": 420,
+          "w_1.0_fid": 49.16587230597946,
+          "_timestamp": 1754499259.506403,
+          "_step": 1
+        },
+        {
+          "epoch": 440,
+          "w_1.0_fid": 49.55299890553897,
+          "_timestamp": 1754499452.010716,
+          "_step": 2
+        },
+        {
+          "epoch": 460,
+          "w_1.0_fid": 49.34003930138533,
+          "_timestamp": 1754499645.0487366,
+          "_step": 3
+        },
+        {
+          "epoch": 480,
+          "w_1.0_fid": 48.68958820505185,
+          "_timestamp": 1754499837.7859247,
+          "_step": 4
+        },
+        {
+          "epoch": 500,
+          "w_1.0_fid": 48.401745521494036,
+          "_timestamp": 1754500031.9023283,
+          "_step": 5
+        },
+        {
+          "epoch": 520,
+          "w_1.0_fid": 47.743624485000055,
+          "_timestamp": 1754500224.6865087,
+          "_step": 6
+        },
+        {
+          "epoch": 540,
+          "w_1.0_fid": 47.4172389087841,
+          "_timestamp": 1754500417.958995,
+          "_step": 7
+        }
+      ]
+    },
+    {
+      "id": "hd6cyxba",
+      "name": "B4_rectified_init_eval",
+      "url": "https://forge.coreweave.com/wandb/ct_training/consistency%20training/runs/hd6cyxba",
+      "config": {
+        "model": "SiT-B/4",
+        "exp_name": "B4_rectified_init",
+        "exp_group": "meanflow_eval",
+        "model_type": "meanflow",
+        "sample_method": "meanflow",
+        "vae": "ema",
+        "latent_size": 32,
+        "in_channels": 4,
+        "num_classes": 1000,
+        "global_batch_size": 512,
+        "t_r_schedule": "uniform",
+        "p_mean": -0.4,
+        "p_std": 0.1,
+        "p": 2,
+        "consistency_ratio": 0.25,
+        "delta_t": true,
+        "sample_num": 50000,
+        "ws": [
+          1
+        ],
+        "global_seed": 0
+      },
+      "history": [
+        {
+          "_step": 0,
+          "epoch": 20,
+          "w_1.0_fid": 41.91399069444975,
+          "_timestamp": 1754582062.4852583
+        },
+        {
+          "_step": 1,
+          "epoch": 40,
+          "w_1.0_fid": 40.57192803892178,
+          "_timestamp": 1754582244.7482615
+        },
+        {
+          "_step": 2,
+          "epoch": 60,
+          "w_1.0_fid": 40.535075256411574,
+          "_timestamp": 1754582436.3404605
+        },
+        {
+          "_step": 3,
+          "epoch": 80,
+          "w_1.0_fid": 40.23582478267065,
+          "_timestamp": 1754582627.6940284
+        },
+        {
+          "_step": 4,
+          "epoch": 100,
+          "w_1.0_fid": 40.04090132695649,
+          "_timestamp": 1754582825.4300737
+        },
+        {
+          "_step": 5,
+          "epoch": 120,
+          "w_1.0_fid": 39.98084330868761,
+          "_timestamp": 1754583018.9271383
+        },
+        {
+          "_step": 6,
+          "epoch": 140,
+          "w_1.0_fid": 39.642889370008675,
+          "_timestamp": 1754583214.9574988
+        },
+        {
+          "_step": 7,
+          "epoch": 160,
+          "w_1.0_fid": 39.72853022757653,
+          "_timestamp": 1754583407.867903
+        }
+      ]
+    },
+    {
+      "id": "7k1pec3n",
+      "name": "B4_rectified_converged_eval",
+      "url": "https://forge.coreweave.com/wandb/ct_training/consistency%20training/runs/7k1pec3n",
+      "config": {
+        "model": "SiT-B/4",
+        "exp_name": "B4_rectified_converged",
+        "exp_group": "meanflow_eval",
+        "model_type": "meanflow",
+        "sample_method": "meanflow",
+        "vae": "ema",
+        "latent_size": 32,
+        "in_channels": 4,
+        "num_classes": 1000,
+        "global_batch_size": 512,
+        "t_r_schedule": "uniform",
+        "p_mean": -0.4,
+        "p_std": 0.1,
+        "p": 2,
+        "consistency_ratio": 0.25,
+        "delta_t": true,
+        "sample_num": 50000,
+        "ws": [
+          1
+        ],
+        "global_seed": 0
+      },
+      "history": [
+        {
+          "_timestamp": 1754598159.0039809,
+          "_step": 0,
+          "epoch": 470,
+          "w_1.0_fid": 42.25158978381006
+        }
+      ]
+    },
+    {
+      "id": "xt20y899",
+      "name": "B4_distillv_eval",
+      "url": "https://forge.coreweave.com/wandb/ct_training/consistency%20training/runs/xt20y899",
+      "config": {
+        "model": "SiT-B/4",
+        "exp_name": "B4_distillv",
+        "exp_group": "meanflow_eval",
+        "model_type": "meanflow",
+        "sample_method": "meanflow",
+        "vae": "ema",
+        "latent_size": 32,
+        "in_channels": 4,
+        "num_classes": 1000,
+        "global_batch_size": 512,
+        "t_r_schedule": "uniform",
+        "p_mean": -0.4,
+        "p_std": 0.1,
+        "p": 2,
+        "consistency_ratio": 0.25,
+        "delta_t": true,
+        "sample_num": 50000,
+        "ws": [
+          1
+        ],
+        "global_seed": 0
+      },
+      "history": [
+        {
+          "epoch": 30,
+          "w_1.0_fid": 108.48654606618578,
+          "_timestamp": 1754608812.7298365,
+          "_step": 0
+        }
+      ]
+    },
+    {
+      "id": "0f28618i",
+      "name": "B4_rectified_init_eval",
+      "url": "https://forge.coreweave.com/wandb/ct_training/consistency%20training/runs/0f28618i",
+      "config": {
+        "model": "SiT-B/4",
+        "exp_name": "B4_rectified_init",
+        "exp_group": "meanflow_eval",
+        "model_type": "meanflow",
+        "sample_method": "meanflow",
+        "vae": "ema",
+        "latent_size": 32,
+        "in_channels": 4,
+        "num_classes": 1000,
+        "global_batch_size": 512,
+        "t_r_schedule": "uniform",
+        "p_mean": -0.4,
+        "p_std": 0.1,
+        "p": 2,
+        "consistency_ratio": 0.25,
+        "delta_t": true,
+        "sample_num": 50000,
+        "ws": [
+          1
+        ],
+        "two_step": true,
+        "global_seed": 0
+      },
+      "history": [
+        {
+          "epoch": 150,
+          "w_1.0_fid": 39.004069884594855,
+          "_timestamp": 1754610737.4789197,
+          "_step": 0
+        },
+        {
+          "epoch": 160,
+          "w_1.0_fid": 38.50054213449965,
+          "_timestamp": 1754610919.6970422,
+          "_step": 1
+        }
+      ]
+    },
+    {
+      "id": "1jtxwxff",
+      "name": "B4_distillv_eval",
+      "url": "https://forge.coreweave.com/wandb/ct_training/consistency%20training/runs/1jtxwxff",
+      "config": {
+        "model": "SiT-B/4",
+        "exp_name": "B4_distillv",
+        "exp_group": "meanflow_eval",
+        "model_type": "meanflow",
+        "sample_method": "meanflow",
+        "vae": "ema",
+        "latent_size": 32,
+        "in_channels": 4,
+        "num_classes": 1000,
+        "global_batch_size": 512,
+        "t_r_schedule": "uniform",
+        "p_mean": -0.4,
+        "p_std": 0.1,
+        "p": 2,
+        "consistency_ratio": 0.25,
+        "delta_t": true,
+        "sample_num": 50000,
+        "ws": [
+          1
+        ],
+        "two_step": false,
+        "global_seed": 0
+      },
+      "history": [
+        {
+          "_step": 0,
+          "epoch": 20,
+          "w_1.0_fid": 172.8068883725009,
+          "_timestamp": 1754765581.9628735
+        },
+        {
+          "_step": 1,
+          "epoch": 40,
+          "w_1.0_fid": 83.87349465714556,
+          "_timestamp": 1754765768.3334992
+        },
+        {
+          "_step": 2,
+          "epoch": 60,
+          "w_1.0_fid": 64.6087797262341,
+          "_timestamp": 1754765963.861679
+        },
+        {
+          "_step": 3,
+          "epoch": 80,
+          "w_1.0_fid": 56.45155064137987,
+          "_timestamp": 1754766159.1002383
+        },
+        {
+          "_step": 4,
+          "epoch": 100,
+          "w_1.0_fid": 51.621274685136825,
+          "_timestamp": 1754766354.675348
+        },
+        {
+          "_step": 5,
+          "epoch": 120,
+          "w_1.0_fid": 49.24050793004602,
+          "_timestamp": 1754766550.9045944
+        },
+        {
+          "_step": 6,
+          "epoch": 140,
+          "w_1.0_fid": 47.21585381897506,
+          "_timestamp": 1754766746.1004026
+        },
+        {
+          "_step": 7,
+          "epoch": 160,
+          "w_1.0_fid": 46.22534876729708,
+          "_timestamp": 1754766942.2336242
+        }
+      ]
+    },
+    {
+      "id": "f4s3l81k",
+      "name": "B4_rectified_converged_eval",
+      "url": "https://forge.coreweave.com/wandb/ct_training/consistency%20training/runs/f4s3l81k",
+      "config": {
+        "model": "SiT-B/4",
+        "exp_name": "B4_rectified_converged",
+        "exp_group": "meanflow_eval",
+        "model_type": "meanflow",
+        "sample_method": "meanflow",
+        "vae": "ema",
+        "latent_size": 32,
+        "in_channels": 4,
+        "num_classes": 1000,
+        "global_batch_size": 512,
+        "t_r_schedule": "uniform",
+        "p_mean": -0.4,
+        "p_std": 0.1,
+        "p": 2,
+        "consistency_ratio": 0.25,
+        "delta_t": true,
+        "sample_num": 50000,
+        "ws": [
+          1
+        ],
+        "two_step": false,
+        "global_seed": 0
+      },
+      "history": [
+        {
+          "w_1.0_fid": 43.549708115630494,
+          "_timestamp": 1754767221.798395,
+          "_step": 0,
+          "epoch": 160
+        }
+      ]
+    },
+    {
+      "id": "nesoqo0f",
+      "name": "B4_rectified_converged_eval",
+      "url": "https://forge.coreweave.com/wandb/ct_training/consistency%20training/runs/nesoqo0f",
+      "config": {
+        "model": "SiT-B/4",
+        "exp_name": "B4_rectified_converged",
+        "exp_group": "meanflow_eval",
+        "model_type": "meanflow",
+        "sample_method": "meanflow",
+        "vae": "ema",
+        "latent_size": 32,
+        "in_channels": 4,
+        "num_classes": 1000,
+        "global_batch_size": 512,
+        "t_r_schedule": "uniform",
+        "p_mean": -0.4,
+        "p_std": 0.1,
+        "p": 2,
+        "consistency_ratio": 0.25,
+        "delta_t": true,
+        "sample_num": 50000,
+        "ws": [
+          1
+        ],
+        "two_step": false,
+        "global_seed": 0
+      },
+      "history": [
+        {
+          "w_1.0_fid": 45.73433651944259,
+          "_timestamp": 1754767546.8271513,
+          "_step": 0,
+          "epoch": 80
+        },
+        {
+          "w_1.0_fid": 44.38777354565843,
+          "_timestamp": 1754767732.0772622,
+          "_step": 1,
+          "epoch": 100
+        },
+        {
+          "w_1.0_fid": 44.31532851786011,
+          "_timestamp": 1754767926.8257165,
+          "_step": 2,
+          "epoch": 120
+        }
+      ]
+    },
+    {
+      "id": "0vdlevvv",
+      "name": "B4_rectified_noise0.25_eval",
+      "url": "https://forge.coreweave.com/wandb/ct_training/consistency%20training/runs/0vdlevvv",
+      "config": {
+        "model": "SiT-B/4",
+        "exp_name": "B4_rectified_noise0.25",
+        "exp_group": "meanflow_eval",
+        "model_type": "meanflow",
+        "sample_method": "meanflow",
+        "vae": "ema",
+        "latent_size": 32,
+        "in_channels": 4,
+        "num_classes": 1000,
+        "global_batch_size": 256,
+        "t_r_schedule": "uniform",
+        "p_mean": -0.4,
+        "p_std": 0.1,
+        "p": 2,
+        "consistency_ratio": 0.25,
+        "delta_t": true,
+        "sample_num": 50000,
+        "ws": [
+          1
+        ],
+        "two_step": false,
+        "global_seed": 0
+      },
+      "history": [
+        {
+          "w_1.0_fid": 35.919554725150306,
+          "_timestamp": 1754930938.6726964,
+          "_step": 0,
+          "epoch": 80
+        },
+        {
+          "w_1.0_fid": 36.23554998746499,
+          "_timestamp": 1754931305.089348,
+          "_step": 1,
+          "epoch": 100
+        },
+        {
+          "w_1.0_fid": 35.734418755691934,
+          "_timestamp": 1754931672.1511555,
+          "_step": 2,
+          "epoch": 120
+        },
+        {
+          "w_1.0_fid": 36.20870404321147,
+          "_timestamp": 1754932047.5333538,
+          "_step": 3,
+          "epoch": 140
+        },
+        {
+          "w_1.0_fid": 36.17993951213123,
+          "_timestamp": 1754932422.4264152,
+          "_step": 4,
+          "epoch": 160
+        }
+      ]
+    },
+    {
+      "id": "ounuvrx8",
+      "name": "B4_rectified_noise0.5_eval",
+      "url": "https://forge.coreweave.com/wandb/ct_training/consistency%20training/runs/ounuvrx8",
+      "config": {
+        "model": "SiT-B/4",
+        "exp_name": "B4_rectified_noise0.5",
+        "exp_group": "meanflow_eval",
+        "model_type": "meanflow",
+        "sample_method": "meanflow",
+        "vae": "ema",
+        "latent_size": 32,
+        "in_channels": 4,
+        "num_classes": 1000,
+        "global_batch_size": 256,
+        "t_r_schedule": "uniform",
+        "p_mean": -0.4,
+        "p_std": 0.1,
+        "p": 2,
+        "consistency_ratio": 0.25,
+        "delta_t": true,
+        "sample_num": 50000,
+        "ws": [
+          1
+        ],
+        "two_step": false,
+        "global_seed": 0
+      },
+      "history": [
+        {
+          "_timestamp": 1754930986.460973,
+          "_step": 0,
+          "epoch": 80,
+          "w_1.0_fid": 36.251993250900284
+        },
+        {
+          "_timestamp": 1754931352.7654052,
+          "_step": 1,
+          "epoch": 100,
+          "w_1.0_fid": 35.87921378156841
+        },
+        {
+          "_timestamp": 1754931720.8303373,
+          "_step": 2,
+          "epoch": 120,
+          "w_1.0_fid": 35.1503683271859
+        },
+        {
+          "_timestamp": 1754932095.3025625,
+          "_step": 3,
+          "epoch": 140,
+          "w_1.0_fid": 35.24268745738448
+        },
+        {
+          "_timestamp": 1754932471.6583443,
+          "_step": 4,
+          "epoch": 160,
+          "w_1.0_fid": 35.50319000129559
+        }
+      ]
+    },
+    {
+      "id": "h5k7h23t",
+      "name": "XL_rectified_init_eval",
+      "url": "https://forge.coreweave.com/wandb/ct_training/consistency%20training/runs/h5k7h23t",
+      "config": {
+        "model": "SiT-XL/2",
+        "exp_name": "XL_rectified_init",
+        "exp_group": "meanflow_eval",
+        "model_type": "meanflow",
+        "sample_method": "meanflow",
+        "vae": "ema",
+        "latent_size": 32,
+        "in_channels": 4,
+        "num_classes": 1000,
+        "global_batch_size": 128,
+        "t_r_schedule": "uniform",
+        "p_mean": -0.4,
+        "p_std": 0.1,
+        "p": 2,
+        "consistency_ratio": 0.25,
+        "delta_t": true,
+        "flip_t": true,
+        "sample_num": 50000,
+        "ws": [
+          1
+        ],
+        "two_step": false,
+        "global_seed": 0
+      },
+      "history": [
+        {
+          "_step": 0,
+          "epoch": 4000,
+          "w_1.0_fid": 21.441706759580484,
+          "_timestamp": 1755014615.289516
+        },
+        {
+          "_step": 1,
+          "epoch": 8000,
+          "w_1.0_fid": 19.09446204707001,
+          "_timestamp": 1755015124.3705502
+        },
+        {
+          "_step": 2,
+          "epoch": 12000,
+          "w_1.0_fid": 19.525881196915464,
+          "_timestamp": 1755015628.341908
+        },
+        {
+          "_step": 3,
+          "epoch": 16000,
+          "w_1.0_fid": 19.277188209190058,
+          "_timestamp": 1755016129.8391016
+        },
+        {
+          "_step": 4,
+          "epoch": 20000,
+          "w_1.0_fid": 19.498111996683917,
+          "_timestamp": 1755016635.9100692
+        }
+      ]
+    },
+    {
+      "id": "r9l1oi83",
+      "name": "B4_rectified_init_eval",
+      "url": "https://forge.coreweave.com/wandb/ct_training/consistency%20training/runs/r9l1oi83",
+      "config": {
+        "model": "SiT-B/4",
+        "exp_name": "B4_rectified_init",
+        "exp_group": "meanflow_eval",
+        "model_type": "meanflow",
+        "sample_method": "meanflow",
+        "vae": "ema",
+        "latent_size": 32,
+        "in_channels": 4,
+        "num_classes": 1000,
+        "global_batch_size": 256,
+        "t_r_schedule": "uniform",
+        "p_mean": -0.4,
+        "p_std": 0.1,
+        "p": 2,
+        "consistency_ratio": 0.25,
+        "delta_t": true,
+        "flip_t": false,
+        "sample_num": 50000,
+        "ws": [
+          1
+        ],
+        "two_step": false,
+        "global_seed": 0
+      },
+      "history": [
+        {
+          "epoch": 20,
+          "w_1.0_fid": 39.04266877311977,
+          "_timestamp": 1755014722.3062627,
+          "_step": 0
+        },
+        {
+          "epoch": 40,
+          "w_1.0_fid": 39.1944236014931,
+          "_timestamp": 1755015087.7943094,
+          "_step": 1
+        },
+        {
+          "epoch": 60,
+          "w_1.0_fid": 38.383276087983006,
+          "_timestamp": 1755015454.9795744,
+          "_step": 2
+        },
+        {
+          "epoch": 80,
+          "w_1.0_fid": 38.494754976518834,
+          "_timestamp": 1755015831.3826876,
+          "_step": 3
+        },
+        {
+          "epoch": 100,
+          "w_1.0_fid": 38.30809786467694,
+          "_timestamp": 1755016205.9867122,
+          "_step": 4
+        }
+      ]
+    },
+    {
+      "id": "o2i3pbo2",
+      "name": "B4_rectified_init_eval",
+      "url": "https://forge.coreweave.com/wandb/ct_training/consistency%20training/runs/o2i3pbo2",
+      "config": {
+        "model": "SiT-B/4",
+        "exp_name": "B4_rectified_init",
+        "exp_group": "meanflow_eval",
+        "model_type": "meanflow",
+        "sample_method": "meanflow",
+        "vae": "ema",
+        "latent_size": 32,
+        "in_channels": 4,
+        "num_classes": 1000,
+        "global_batch_size": 256,
+        "t_r_schedule": "uniform",
+        "p_mean": -0.4,
+        "p_std": 0.1,
+        "p": 2,
+        "consistency_ratio": 0.25,
+        "delta_t": true,
+        "flip_t": false,
+        "sample_num": 50000,
+        "ws": [
+          1
+        ],
+        "two_step": false,
+        "global_seed": 0
+      },
+      "history": [
+        {
+          "_step": 0,
+          "epoch": 100,
+          "w_1.0_fid": 38.2986387663326,
+          "_timestamp": 1755016647.0159702
+        },
+        {
+          "_step": 1,
+          "epoch": 120,
+          "w_1.0_fid": 38.3977875371981,
+          "_timestamp": 1755017011.5473788
+        },
+        {
+          "_step": 2,
+          "epoch": 140,
+          "w_1.0_fid": 39.73735716950523,
+          "_timestamp": 1755017377.9814239
+        },
+        {
+          "_step": 3,
+          "epoch": 160,
+          "w_1.0_fid": 39.97130307408702,
+          "_timestamp": 1755017753.841333
+        }
+      ]
+    },
+    {
+      "id": "551trz32",
+      "name": "B4_rectified_noise_neg_eval",
+      "url": "https://forge.coreweave.com/wandb/ct_training/consistency%20training/runs/551trz32",
+      "config": {
+        "model": "SiT-B/4",
+        "exp_name": "B4_rectified_noise_neg",
+        "exp_group": "meanflow_eval",
+        "model_type": "meanflow",
+        "sample_method": "meanflow",
+        "vae": "ema",
+        "latent_size": 32,
+        "in_channels": 4,
+        "num_classes": 1000,
+        "global_batch_size": 256,
+        "t_r_schedule": "uniform",
+        "p_mean": -0.4,
+        "p_std": 0.1,
+        "p": 2,
+        "consistency_ratio": 0.25,
+        "delta_t": true,
+        "flip_t": false,
+        "sample_num": 50000,
+        "ws": [
+          1
+        ],
+        "two_step": false,
+        "global_seed": 0
+      },
+      "history": [
+        {
+          "w_1.0_fid": 44.3406940484561,
+          "_timestamp": 1755020622.6120381,
+          "_step": 0,
+          "epoch": 100
+        },
+        {
+          "w_1.0_fid": 44.54916663654478,
+          "_timestamp": 1755020988.0283234,
+          "_step": 1,
+          "epoch": 120
+        }
+      ]
+    },
+    {
+      "id": "wsucxoh2",
+      "name": "B4_rectified_cutmix_eval",
+      "url": "https://forge.coreweave.com/wandb/ct_training/consistency%20training/runs/wsucxoh2",
+      "config": {
+        "model": "SiT-B/4",
+        "exp_name": "B4_rectified_cutmix",
+        "exp_group": "meanflow_eval",
+        "model_type": "meanflow",
+        "sample_method": "meanflow",
+        "vae": "ema",
+        "latent_size": 32,
+        "in_channels": 4,
+        "num_classes": 1000,
+        "global_batch_size": 256,
+        "t_r_schedule": "uniform",
+        "p_mean": -0.4,
+        "p_std": 0.1,
+        "p": 2,
+        "consistency_ratio": 0.25,
+        "delta_t": true,
+        "flip_t": false,
+        "sample_num": 50000,
+        "ws": [
+          1
+        ],
+        "two_step": false,
+        "global_seed": 0
+      },
+      "history": [
+        {
+          "_timestamp": 1755110504.9928107,
+          "_step": 0,
+          "epoch": 60,
+          "w_1.0_fid": 38.51359945445364
+        },
+        {
+          "_timestamp": 1755110871.9817166,
+          "_step": 1,
+          "epoch": 70,
+          "w_1.0_fid": 38.32742998114986
+        },
+        {
+          "_timestamp": 1755111241.7782493,
+          "_step": 2,
+          "epoch": 80,
+          "w_1.0_fid": 37.3293177073852
+        },
+        {
+          "_timestamp": 1755111618.66268,
+          "_step": 3,
+          "epoch": 90,
+          "w_1.0_fid": 37.48050890037251
+        }
+      ]
+    },
+    {
+      "id": "3oqyheqo",
+      "name": "XL_rectified_init_eval",
+      "url": "https://forge.coreweave.com/wandb/ct_training/consistency%20training/runs/3oqyheqo",
+      "config": {
+        "model": "SiT-XL/2",
+        "exp_name": "XL_rectified_init",
+        "exp_group": "meanflow_eval",
+        "model_type": "meanflow",
+        "sample_method": "meanflow",
+        "vae": "ema",
+        "latent_size": 32,
+        "in_channels": 4,
+        "num_classes": 1000,
+        "global_batch_size": 256,
+        "t_r_schedule": "uniform",
+        "p_mean": -0.4,
+        "p_std": 0.1,
+        "p": 2,
+        "consistency_ratio": 0.25,
+        "delta_t": true,
+        "flip_t": true,
+        "sample_num": 50000,
+        "ws": [
+          1
+        ],
+        "two_step": false,
+        "global_seed": 0
+      },
+      "history": [
+        {
+          "w_1.0_fid": 19.48607592765285,
+          "_timestamp": 1755115348.5211582,
+          "_step": 0,
+          "epoch": 24000
+        },
+        {
+          "w_1.0_fid": 19.839013183525708,
+          "_timestamp": 1755115749.7600513,
+          "_step": 1,
+          "epoch": 28000
+        },
+        {
+          "w_1.0_fid": 19.959831678644832,
+          "_timestamp": 1755116150.329942,
+          "_step": 2,
+          "epoch": 32000
+        },
+        {
+          "w_1.0_fid": 19.311611287892106,
+          "_timestamp": 1755116552.3621361,
+          "_step": 3,
+          "epoch": 36000
+        },
+        {
+          "w_1.0_fid": 19.040836698200565,
+          "_timestamp": 1755116956.9991279,
+          "_step": 4,
+          "epoch": 40000
+        },
+        {
+          "w_1.0_fid": 19.165690121038494,
+          "_timestamp": 1755117359.0956554,
+          "_step": 5,
+          "epoch": 44000
+        },
+        {
+          "w_1.0_fid": 19.274853496914375,
+          "_timestamp": 1755117763.987557,
+          "_step": 6,
+          "epoch": 48000
+        },
+        {
+          "w_1.0_fid": 18.34065865580976,
+          "_timestamp": 1755118169.8948638,
+          "_step": 7,
+          "epoch": 52000
+        },
+        {
+          "w_1.0_fid": 18.047696725714502,
+          "_timestamp": 1755118576.7672853,
+          "_step": 8,
+          "epoch": 56000
+        }
+      ]
+    },
+    {
+      "id": "xf72qfzu",
+      "name": "XL_distillv_eval",
+      "url": "https://forge.coreweave.com/wandb/ct_training/consistency%20training/runs/xf72qfzu",
+      "config": {
+        "model": "SiT-XL/2",
+        "exp_name": "XL_distillv",
+        "exp_group": "meanflow_eval",
+        "model_type": "meanflow",
+        "sample_method": "meanflow",
+        "vae": "ema",
+        "latent_size": 32,
+        "in_channels": 4,
+        "num_classes": 1000,
+        "global_batch_size": 256,
+        "t_r_schedule": "uniform",
+        "p_mean": -0.4,
+        "p_std": 0.1,
+        "p": 2,
+        "consistency_ratio": 0.25,
+        "delta_t": true,
+        "flip_t": true,
+        "sample_num": 50000,
+        "ws": [
+          1
+        ],
+        "two_step": false,
+        "global_seed": 0
+      },
+      "history": [
+        {
+          "_timestamp": 1755188308.2749238,
+          "_step": 0,
+          "epoch": 10000,
+          "w_1.0_fid": 245.6322195550129
+        },
+        {
+          "_timestamp": 1755188542.974693,
+          "_step": 1,
+          "epoch": 20000,
+          "w_1.0_fid": 64.20577839928876
+        },
+        {
+          "_timestamp": 1755188780.2394578,
+          "_step": 2,
+          "epoch": 30000,
+          "w_1.0_fid": 41.59852518780315
+        },
+        {
+          "_timestamp": 1755189016.1924186,
+          "_step": 3,
+          "epoch": 40000,
+          "w_1.0_fid": 32.95697125291434
+        },
+        {
+          "_timestamp": 1755189251.72525,
+          "_step": 4,
+          "epoch": 50000,
+          "w_1.0_fid": 29.101069634028534
+        },
+        {
+          "_timestamp": 1755189487.3196905,
+          "_step": 5,
+          "epoch": 60000,
+          "w_1.0_fid": 27.57465700593508
+        },
+        {
+          "_timestamp": 1755189725.255025,
+          "_step": 6,
+          "epoch": 70000,
+          "w_1.0_fid": 26.27948698976752
+        }
+      ]
+    },
+    {
+      "id": "hn06u4ly",
+      "name": "XL_rectified_eval",
+      "url": "https://forge.coreweave.com/wandb/ct_training/consistency%20training/runs/hn06u4ly",
+      "config": {
+        "model": "SiT-XL/2",
+        "exp_name": "XL_rectified",
+        "exp_group": "meanflow_eval",
+        "model_type": "meanflow",
+        "sample_method": "meanflow",
+        "vae": "ema",
+        "latent_size": 32,
+        "in_channels": 4,
+        "num_classes": 1000,
+        "global_batch_size": 256,
+        "t_r_schedule": "uniform",
+        "p_mean": -0.4,
+        "p_std": 0.1,
+        "p": 2,
+        "consistency_ratio": 0.25,
+        "delta_t": true,
+        "flip_t": true,
+        "sample_num": 50000,
+        "ws": [
+          1
+        ],
+        "two_step": false,
+        "global_seed": 0
+      },
+      "history": [
+        {
+          "_step": 0,
+          "epoch": 10000,
+          "w_1.0_fid": 82.20679867019004,
+          "_timestamp": 1755190019.61424
+        },
+        {
+          "_step": 1,
+          "epoch": 20000,
+          "w_1.0_fid": 20.710032532232958,
+          "_timestamp": 1755190270.6150603
+        }
+      ]
+    },
+    {
+      "id": "18zecj5x",
+      "name": "B4_rectified_noiserandom_eval",
+      "url": "https://forge.coreweave.com/wandb/ct_training/consistency%20training/runs/18zecj5x",
+      "config": {
+        "model": "SiT-B/4",
+        "exp_name": "B4_rectified_noiserandom",
+        "exp_group": "meanflow_eval",
+        "model_type": "meanflow",
+        "sample_method": "meanflow",
+        "vae": "ema",
+        "latent_size": 32,
+        "in_channels": 4,
+        "num_classes": 1000,
+        "global_batch_size": 256,
+        "t_r_schedule": "uniform",
+        "p_mean": -0.4,
+        "p_std": 0.1,
+        "p": 2,
+        "consistency_ratio": 0.25,
+        "delta_t": true,
+        "flip_t": false,
+        "sample_num": 50000,
+        "ws": [
+          1
+        ],
+        "two_step": false,
+        "global_seed": 0
+      },
+      "history": [
+        {
+          "w_1.0_fid": 70.8161092781948,
+          "_timestamp": 1755278371.0956862,
+          "_step": 0,
+          "epoch": 10
+        },
+        {
+          "w_1.0_fid": 42.398932270200646,
+          "_timestamp": 1755278528.726871,
+          "_step": 1,
+          "epoch": 20
+        },
+        {
+          "w_1.0_fid": 37.97488765547416,
+          "_timestamp": 1755278686.507845,
+          "_step": 2,
+          "epoch": 30
+        },
+        {
+          "w_1.0_fid": 36.863150179209754,
+          "_timestamp": 1755278844.2667456,
+          "_step": 3,
+          "epoch": 40
+        },
+        {
+          "w_1.0_fid": 36.697607760457686,
+          "_timestamp": 1755279003.9488573,
+          "_step": 4,
+          "epoch": 50
+        },
+        {
+          "w_1.0_fid": 36.421304294429774,
+          "_timestamp": 1755279161.6123986,
+          "_step": 5,
+          "epoch": 60
+        },
+        {
+          "w_1.0_fid": 36.11668481104408,
+          "_timestamp": 1755279319.7960289,
+          "_step": 6,
+          "epoch": 70
+        },
+        {
+          "w_1.0_fid": 36.15085064615323,
+          "_timestamp": 1755279477.7272375,
+          "_step": 7,
+          "epoch": 80
+        },
+        {
+          "w_1.0_fid": 36.066271721868816,
+          "_timestamp": 1755279636.2784412,
+          "_step": 8,
+          "epoch": 90
+        },
+        {
+          "w_1.0_fid": 35.75574400235354,
+          "_timestamp": 1755279794.3936708,
+          "_step": 9,
+          "epoch": 100
+        },
+        {
+          "w_1.0_fid": 35.597957856657786,
+          "_timestamp": 1755279952.03099,
+          "_step": 10,
+          "epoch": 110
+        },
+        {
+          "w_1.0_fid": 35.297684915123114,
+          "_timestamp": 1755280109.7957115,
+          "_step": 11,
+          "epoch": 120
+        },
+        {
+          "w_1.0_fid": 35.73025342697906,
+          "_timestamp": 1755280268.1125934,
+          "_step": 12,
+          "epoch": 130
+        },
+        {
+          "w_1.0_fid": 35.76882338818399,
+          "_timestamp": 1755280425.8123522,
+          "_step": 13,
+          "epoch": 140
+        }
+      ]
+    },
+    {
+      "id": "nywbraa8",
+      "name": "B4_rectified_noise0.5_eval",
+      "url": "https://forge.coreweave.com/wandb/ct_training/consistency%20training/runs/nywbraa8",
+      "config": {
+        "model": "SiT-B/4",
+        "exp_name": "B4_rectified_noise0.5",
+        "exp_group": "meanflow_eval",
+        "model_type": "meanflow",
+        "sample_method": "meanflow",
+        "vae": "ema",
+        "latent_size": 32,
+        "in_channels": 4,
+        "num_classes": 1000,
+        "global_batch_size": 256,
+        "t_r_schedule": "uniform",
+        "p_mean": -0.4,
+        "p_std": 0.1,
+        "p": 2,
+        "consistency_ratio": 0.25,
+        "delta_t": true,
+        "flip_t": false,
+        "sample_num": 50000,
+        "ws": [
+          1
+        ],
+        "two_step": false,
+        "global_seed": 0
+      },
+      "history": [
+        {
+          "epoch": 10,
+          "w_1.0_fid": 74.97926662892928,
+          "_timestamp": 1755278462.6211126,
+          "_step": 0
+        },
+        {
+          "epoch": 20,
+          "w_1.0_fid": 42.86288772737424,
+          "_timestamp": 1755278622.6338594,
+          "_step": 1
+        },
+        {
+          "epoch": 30,
+          "w_1.0_fid": 37.48019060450463,
+          "_timestamp": 1755278784.135355,
+          "_step": 2
+        },
+        {
+          "epoch": 40,
+          "w_1.0_fid": 36.65584212100964,
+          "_timestamp": 1755278946.0411367,
+          "_step": 3
+        },
+        {
+          "epoch": 50,
+          "w_1.0_fid": 36.51688918280274,
+          "_timestamp": 1755279107.7720451,
+          "_step": 4
+        },
+        {
+          "epoch": 60,
+          "w_1.0_fid": 36.32790276266343,
+          "_timestamp": 1755279269.7418494,
+          "_step": 5
+        },
+        {
+          "epoch": 70,
+          "w_1.0_fid": 35.909790544094335,
+          "_timestamp": 1755279431.1411335,
+          "_step": 6
+        },
+        {
+          "epoch": 80,
+          "w_1.0_fid": 36.13671015983613,
+          "_timestamp": 1755279594.4778292,
+          "_step": 7
+        },
+        {
+          "epoch": 90,
+          "w_1.0_fid": 35.90875444690778,
+          "_timestamp": 1755279756.658557,
+          "_step": 8
+        },
+        {
+          "epoch": 100,
+          "w_1.0_fid": 35.65400466435074,
+          "_timestamp": 1755279918.1203904,
+          "_step": 9
+        },
+        {
+          "epoch": 110,
+          "w_1.0_fid": 35.34081334912548,
+          "_timestamp": 1755280083.0271373,
+          "_step": 10
+        },
+        {
+          "epoch": 120,
+          "w_1.0_fid": 35.00117795750009,
+          "_timestamp": 1755280246.0835595,
+          "_step": 11
+        },
+        {
+          "epoch": 130,
+          "w_1.0_fid": 35.542416006707924,
+          "_timestamp": 1755280413.994738,
+          "_step": 12
+        },
+        {
+          "epoch": 140,
+          "w_1.0_fid": 35.27251135353271,
+          "_timestamp": 1755280577.3123915,
+          "_step": 13
+        },
+        {
+          "epoch": 150,
+          "w_1.0_fid": 35.20065736469155,
+          "_timestamp": 1755280739.0964158,
+          "_step": 14
+        },
+        {
+          "epoch": 160,
+          "w_1.0_fid": 35.09232088249348,
+          "_timestamp": 1755280901.4268413,
+          "_step": 15
+        },
+        {
+          "epoch": 170,
+          "w_1.0_fid": 35.258291589738405,
+          "_timestamp": 1755281062.7074828,
+          "_step": 16
+        },
+        {
+          "epoch": 180,
+          "w_1.0_fid": 35.04083154016581,
+          "_timestamp": 1755281224.3990855,
+          "_step": 17
+        },
+        {
+          "epoch": 190,
+          "w_1.0_fid": 34.91504594503181,
+          "_timestamp": 1755281386.8656154,
+          "_step": 18
+        },
+        {
+          "epoch": 200,
+          "w_1.0_fid": 35.21475647328049,
+          "_timestamp": 1755281548.4940796,
+          "_step": 19
+        },
+        {
+          "epoch": 210,
+          "w_1.0_fid": 35.20940598319186,
+          "_timestamp": 1755281710.1814408,
+          "_step": 20
+        },
+        {
+          "epoch": 220,
+          "w_1.0_fid": 35.206942394499606,
+          "_timestamp": 1755281873.4190152,
+          "_step": 21
+        },
+        {
+          "epoch": 230,
+          "w_1.0_fid": 34.904898367146984,
+          "_timestamp": 1755282037.655922,
+          "_step": 22
+        },
+        {
+          "epoch": 240,
+          "w_1.0_fid": 34.89093101832532,
+          "_timestamp": 1755282202.5264711,
+          "_step": 23
+        },
+        {
+          "epoch": 250,
+          "w_1.0_fid": 35.09554225708746,
+          "_timestamp": 1755282364.8568783,
+          "_step": 24
+        },
+        {
+          "epoch": 260,
+          "w_1.0_fid": 35.1820384387579,
+          "_timestamp": 1755282527.775643,
+          "_step": 25
+        },
+        {
+          "epoch": 270,
+          "w_1.0_fid": 34.785708305366484,
+          "_timestamp": 1755282691.348313,
+          "_step": 26
+        }
+      ]
+    },
+    {
+      "id": "3gzwqsen",
+      "name": "B4_rectified_noise0.25_eval",
+      "url": "https://forge.coreweave.com/wandb/ct_training/consistency%20training/runs/3gzwqsen",
+      "config": {
+        "model": "SiT-B/4",
+        "exp_name": "B4_rectified_noise0.25",
+        "exp_group": "meanflow_eval",
+        "model_type": "meanflow",
+        "sample_method": "meanflow",
+        "vae": "ema",
+        "latent_size": 32,
+        "in_channels": 4,
+        "num_classes": 1000,
+        "global_batch_size": 256,
+        "t_r_schedule": "uniform",
+        "p_mean": -0.4,
+        "p_std": 0.1,
+        "p": 2,
+        "consistency_ratio": 0.25,
+        "delta_t": true,
+        "flip_t": false,
+        "sample_num": 50000,
+        "ws": [
+          1
+        ],
+        "two_step": false,
+        "global_seed": 0
+      },
+      "history": [
+        {
+          "_step": 0,
+          "epoch": 10,
+          "w_1.0_fid": 63.06036699695369,
+          "_timestamp": 1755278721.0809994
+        },
+        {
+          "_step": 1,
+          "epoch": 20,
+          "w_1.0_fid": 39.880469801791605,
+          "_timestamp": 1755279066.8367484
+        },
+        {
+          "_step": 2,
+          "epoch": 30,
+          "w_1.0_fid": 37.08083274477747,
+          "_timestamp": 1755279434.086351
+        },
+        {
+          "_step": 3,
+          "epoch": 40,
+          "w_1.0_fid": 36.610930898886465,
+          "_timestamp": 1755279804.949449
+        },
+        {
+          "_step": 4,
+          "epoch": 50,
+          "w_1.0_fid": 36.5007671784532,
+          "_timestamp": 1755280172.6689322
+        },
+        {
+          "_step": 5,
+          "epoch": 60,
+          "w_1.0_fid": 36.393655339051975,
+          "_timestamp": 1755280541.6736605
+        },
+        {
+          "_step": 6,
+          "epoch": 70,
+          "w_1.0_fid": 36.191327931426144,
+          "_timestamp": 1755280911.0233314
+        },
+        {
+          "_step": 7,
+          "epoch": 80,
+          "w_1.0_fid": 35.97076811994839,
+          "_timestamp": 1755281276.7858245
+        },
+        {
+          "_step": 8,
+          "epoch": 90,
+          "w_1.0_fid": 35.80253471337994,
+          "_timestamp": 1755281645.9488301
+        },
+        {
+          "_step": 9,
+          "epoch": 100,
+          "w_1.0_fid": 35.87522711070085,
+          "_timestamp": 1755282012.347862
+        },
+        {
+          "_step": 10,
+          "epoch": 110,
+          "w_1.0_fid": 35.9353424471916,
+          "_timestamp": 1755282380.532539
+        },
+        {
+          "_step": 11,
+          "epoch": 120,
+          "w_1.0_fid": 35.87905468394064,
+          "_timestamp": 1755282747.3111172
+        },
+        {
+          "_step": 12,
+          "epoch": 130,
+          "w_1.0_fid": 36.22938394541933,
+          "_timestamp": 1755283113.975751
+        },
+        {
+          "_step": 13,
+          "epoch": 140,
+          "w_1.0_fid": 35.98612735799395,
+          "_timestamp": 1755283479.6478477
+        },
+        {
+          "_step": 14,
+          "epoch": 150,
+          "w_1.0_fid": 36.13820575712225,
+          "_timestamp": 1755283849.2900753
+        },
+        {
+          "_step": 15,
+          "epoch": 160,
+          "w_1.0_fid": 35.908114206516586,
+          "_timestamp": 1755284214.005007
+        },
+        {
+          "_step": 16,
+          "epoch": 170,
+          "w_1.0_fid": 35.7849767804405,
+          "_timestamp": 1755284582.9691796
+        },
+        {
+          "_step": 17,
+          "epoch": 180,
+          "w_1.0_fid": 35.90070078435082,
+          "_timestamp": 1755284948.1263225
+        },
+        {
+          "_step": 18,
+          "epoch": 190,
+          "w_1.0_fid": 36.29308400236323,
+          "_timestamp": 1755285316.2287326
+        },
+        {
+          "_step": 19,
+          "epoch": 200,
+          "w_1.0_fid": 36.21542866246875,
+          "_timestamp": 1755285689.638286
+        },
+        {
+          "_step": 20,
+          "epoch": 210,
+          "w_1.0_fid": 36.11694119843696,
+          "_timestamp": 1755286066.001073
+        },
+        {
+          "_step": 21,
+          "epoch": 220,
+          "w_1.0_fid": 36.326704093793296,
+          "_timestamp": 1755286448.1897528
+        },
+        {
+          "_step": 22,
+          "epoch": 230,
+          "w_1.0_fid": 36.594769115955955,
+          "_timestamp": 1755286826.1425571
+        },
+        {
+          "_step": 23,
+          "epoch": 240,
+          "w_1.0_fid": 36.35224191264314,
+          "_timestamp": 1755287201.099638
+        },
+        {
+          "_step": 24,
+          "epoch": 250,
+          "w_1.0_fid": 36.232776628447255,
+          "_timestamp": 1755287577.5836973
+        },
+        {
+          "_step": 25,
+          "epoch": 260,
+          "w_1.0_fid": 36.26823338706322,
+          "_timestamp": 1755287952.5033858
+        },
+        {
+          "_step": 26,
+          "epoch": 270,
+          "w_1.0_fid": 35.8202638958461,
+          "_timestamp": 1755288327.9194179
+        }
+      ]
+    },
+    {
+      "id": "4i7tmqfz",
+      "name": "B4_distillv_eval",
+      "url": "https://forge.coreweave.com/wandb/ct_training/consistency%20training/runs/4i7tmqfz",
+      "config": {
+        "model": "SiT-B/4",
+        "exp_name": "B4_distillv",
+        "exp_group": "meanflow_eval",
+        "model_type": "meanflow",
+        "sample_method": "meanflow",
+        "vae": "ema",
+        "latent_size": 32,
+        "in_channels": 4,
+        "num_classes": 1000,
+        "global_batch_size": 256,
+        "t_r_schedule": "uniform",
+        "p_mean": -0.4,
+        "p_std": 0.1,
+        "p": 2,
+        "consistency_ratio": 0.25,
+        "delta_t": true,
+        "flip_t": false,
+        "sample_num": 50000,
+        "ws": [
+          1
+        ],
+        "two_step": false,
+        "global_seed": 0
+      },
+      "history": [
+        {
+          "_step": 0,
+          "epoch": 10,
+          "w_1.0_fid": 113.08465079366977,
+          "_timestamp": 1755278752.010171
+        },
+        {
+          "_step": 1,
+          "epoch": 20,
+          "w_1.0_fid": 58.6141811223431,
+          "_timestamp": 1755278924.0599134
+        },
+        {
+          "_step": 2,
+          "epoch": 30,
+          "w_1.0_fid": 41.34887479681737,
+          "_timestamp": 1755279094.2932687
+        },
+        {
+          "_step": 3,
+          "epoch": 40,
+          "w_1.0_fid": 39.13702277545792,
+          "_timestamp": 1755279264.4847426
+        },
+        {
+          "_step": 4,
+          "epoch": 50,
+          "w_1.0_fid": 38.49363926546431,
+          "_timestamp": 1755279435.61062
+        },
+        {
+          "_step": 5,
+          "epoch": 60,
+          "w_1.0_fid": 38.377975712778095,
+          "_timestamp": 1755279608.8051789
+        },
+        {
+          "_step": 6,
+          "epoch": 70,
+          "w_1.0_fid": 37.60128271455801,
+          "_timestamp": 1755279779.5036395
+        },
+        {
+          "_step": 7,
+          "epoch": 80,
+          "w_1.0_fid": 37.78813503546496,
+          "_timestamp": 1755279950.1684842
+        },
+        {
+          "_step": 8,
+          "epoch": 90,
+          "w_1.0_fid": 38.0212303085122,
+          "_timestamp": 1755280120.6955943
+        },
+        {
+          "_step": 9,
+          "epoch": 100,
+          "w_1.0_fid": 37.510207083413775,
+          "_timestamp": 1755280290.23551
+        },
+        {
+          "_step": 10,
+          "epoch": 110,
+          "w_1.0_fid": 37.72295958833047,
+          "_timestamp": 1755280460.094883
+        },
+        {
+          "_step": 11,
+          "epoch": 120,
+          "w_1.0_fid": 37.50664596555521,
+          "_timestamp": 1755280631.992286
+        },
+        {
+          "_step": 12,
+          "epoch": 130,
+          "w_1.0_fid": 37.48479503131705,
+          "_timestamp": 1755280808.8042076
+        },
+        {
+          "_step": 13,
+          "epoch": 140,
+          "w_1.0_fid": 37.58861898060337,
+          "_timestamp": 1755280981.3483107
+        },
+        {
+          "_step": 14,
+          "epoch": 150,
+          "w_1.0_fid": 37.62759302453003,
+          "_timestamp": 1755281155.37214
+        },
+        {
+          "_step": 15,
+          "epoch": 160,
+          "w_1.0_fid": 39.424456663053434,
+          "_timestamp": 1755281331.0789926
+        },
+        {
+          "_step": 16,
+          "epoch": 170,
+          "w_1.0_fid": 41.11963831680737,
+          "_timestamp": 1755281503.7173407
+        },
+        {
+          "_step": 17,
+          "epoch": 180,
+          "w_1.0_fid": 39.70331954837894,
+          "_timestamp": 1755281674.3198504
+        },
+        {
+          "_step": 18,
+          "epoch": 190,
+          "w_1.0_fid": 38.99378584423505,
+          "_timestamp": 1755281844.7346292
+        },
+        {
+          "_step": 19,
+          "epoch": 200,
+          "w_1.0_fid": 39.24439575014344,
+          "_timestamp": 1755282017.5775974
+        },
+        {
+          "_step": 20,
+          "epoch": 210,
+          "w_1.0_fid": 323.17647269293474,
+          "_timestamp": 1755282191.038119
+        }
+      ]
+    },
+    {
+      "id": "s6nmb6nu",
+      "name": "B4_rectified_dropout03_eval",
+      "url": "https://forge.coreweave.com/wandb/ct_training/consistency%20training/runs/s6nmb6nu",
+      "config": {
+        "model": "SiT-B/4",
+        "exp_name": "B4_rectified_dropout03",
+        "exp_group": "meanflow_eval",
+        "model_type": "meanflow",
+        "sample_method": "meanflow",
+        "vae": "ema",
+        "latent_size": 32,
+        "in_channels": 4,
+        "num_classes": 1000,
+        "global_batch_size": 256,
+        "t_r_schedule": "uniform",
+        "p_mean": -0.4,
+        "p_std": 0.1,
+        "p": 2,
+        "consistency_ratio": 0.25,
+        "delta_t": true,
+        "flip_t": false,
+        "sample_num": 50000,
+        "ws": [
+          1
+        ],
+        "two_step": false,
+        "global_seed": 0
+      },
+      "history": [
+        {
+          "_timestamp": 1755279239.437809,
+          "_step": 0,
+          "epoch": 10,
+          "w_1.0_fid": 78.89350957283386
+        },
+        {
+          "_timestamp": 1755279591.6325593,
+          "_step": 1,
+          "epoch": 20,
+          "w_1.0_fid": 51.220920239707596
+        },
+        {
+          "_timestamp": 1755279964.491873,
+          "_step": 2,
+          "epoch": 30,
+          "w_1.0_fid": 46.09124137676099
+        },
+        {
+          "_timestamp": 1755280339.1264408,
+          "_step": 3,
+          "epoch": 40,
+          "w_1.0_fid": 44.44905347086393
+        },
+        {
+          "_timestamp": 1755280713.5349479,
+          "_step": 4,
+          "epoch": 50,
+          "w_1.0_fid": 44.89233230178138
+        },
+        {
+          "_timestamp": 1755281087.652484,
+          "_step": 5,
+          "epoch": 60,
+          "w_1.0_fid": 45.064833496411325
+        },
+        {
+          "_timestamp": 1755281461.7811,
+          "_step": 6,
+          "epoch": 70,
+          "w_1.0_fid": 45.41241575924903
+        },
+        {
+          "_timestamp": 1755281835.8843162,
+          "_step": 7,
+          "epoch": 80,
+          "w_1.0_fid": 45.639005260119916
+        },
+        {
+          "_timestamp": 1755282210.1311567,
+          "_step": 8,
+          "epoch": 90,
+          "w_1.0_fid": 45.61726434122983
+        },
+        {
+          "_timestamp": 1755282583.4039528,
+          "_step": 9,
+          "epoch": 100,
+          "w_1.0_fid": 45.55164431443109
+        },
+        {
+          "_timestamp": 1755282957.0934114,
+          "_step": 10,
+          "epoch": 110,
+          "w_1.0_fid": 45.49980529065823
+        },
+        {
+          "_timestamp": 1755283333.0134408,
+          "_step": 11,
+          "epoch": 120,
+          "w_1.0_fid": 45.46020085942996
+        },
+        {
+          "_timestamp": 1755283710.5416465,
+          "_step": 12,
+          "epoch": 130,
+          "w_1.0_fid": 45.937913749352106
+        },
+        {
+          "_timestamp": 1755284085.8831594,
+          "_step": 13,
+          "epoch": 140,
+          "w_1.0_fid": 45.81627489762309
+        }
+      ]
+    },
+    {
+      "id": "0mb4felg",
+      "name": "B4_rectified_dropout01_noise05_eval",
+      "url": "https://forge.coreweave.com/wandb/ct_training/consistency%20training/runs/0mb4felg",
+      "config": {
+        "model": "SiT-B/4",
+        "exp_name": "B4_rectified_dropout01_noise05",
+        "exp_group": "meanflow_eval",
+        "model_type": "meanflow",
+        "sample_method": "meanflow",
+        "vae": "ema",
+        "latent_size": 32,
+        "in_channels": 4,
+        "num_classes": 1000,
+        "global_batch_size": 512,
+        "t_r_schedule": "uniform",
+        "p_mean": -0.4,
+        "p_std": 0.1,
+        "p": 2,
+        "consistency_ratio": 0.25,
+        "delta_t": true,
+        "flip_t": false,
+        "sample_num": 50000,
+        "ws": [
+          1
+        ],
+        "two_step": false,
+        "global_seed": 0
+      },
+      "history": [
+        {
+          "w_1.0_fid": 40.45232041808765,
+          "_timestamp": 1755619587.1803005,
+          "_step": 0,
+          "epoch": 30
+        },
+        {
+          "w_1.0_fid": 39.533661160416216,
+          "_timestamp": 1755619770.7530718,
+          "_step": 1,
+          "epoch": 40
+        },
+        {
+          "w_1.0_fid": 39.64303486361905,
+          "_timestamp": 1755619963.360321,
+          "_step": 2,
+          "epoch": 50
+        },
+        {
+          "w_1.0_fid": 39.83358676498824,
+          "_timestamp": 1755620158.5867438,
+          "_step": 3,
+          "epoch": 60
+        },
+        {
+          "w_1.0_fid": 39.39835686422191,
+          "_timestamp": 1755620352.6066427,
+          "_step": 4,
+          "epoch": 70
+        },
+        {
+          "w_1.0_fid": 39.41330297002753,
+          "_timestamp": 1755620544.8027825,
+          "_step": 5,
+          "epoch": 80
+        },
+        {
+          "w_1.0_fid": 39.30048700736893,
+          "_timestamp": 1755620738.1210487,
+          "_step": 6,
+          "epoch": 90
+        },
+        {
+          "w_1.0_fid": 39.53512448403296,
+          "_timestamp": 1755620934.7801604,
+          "_step": 7,
+          "epoch": 100
+        },
+        {
+          "w_1.0_fid": 39.12256621446659,
+          "_timestamp": 1755621129.6724646,
+          "_step": 8,
+          "epoch": 110
+        },
+        {
+          "w_1.0_fid": 39.487646880387445,
+          "_timestamp": 1755621325.9563901,
+          "_step": 9,
+          "epoch": 120
+        },
+        {
+          "w_1.0_fid": 39.74904485059466,
+          "_timestamp": 1755621518.9861352,
+          "_step": 10,
+          "epoch": 130
+        },
+        {
+          "w_1.0_fid": 39.35831960993545,
+          "_timestamp": 1755621711.8360496,
+          "_step": 11,
+          "epoch": 140
+        }
+      ]
+    },
+    {
+      "id": "k3wf3efb",
+      "name": "XL_rectified_noiserandom_eval",
+      "url": "https://forge.coreweave.com/wandb/ct_training/consistency%20training/runs/k3wf3efb",
+      "config": {
+        "model": "SiT-XL/2",
+        "exp_name": "XL_rectified_noiserandom",
+        "exp_group": "meanflow_eval",
+        "model_type": "meanflow",
+        "sample_method": "meanflow",
+        "vae": "ema",
+        "latent_size": 32,
+        "in_channels": 4,
+        "num_classes": 1000,
+        "global_batch_size": 256,
+        "t_r_schedule": "uniform",
+        "p_mean": -0.4,
+        "p_std": 0.1,
+        "p": 2,
+        "consistency_ratio": 0.25,
+        "delta_t": true,
+        "flip_t": true,
+        "sample_num": 50000,
+        "ws": [
+          1
+        ],
+        "two_step": false,
+        "global_seed": 0
+      },
+      "history": [
+        {
+          "_step": 0,
+          "epoch": 10000,
+          "w_1.0_fid": 113.44140083940857,
+          "_timestamp": 1755619917.3599255
+        },
+        {
+          "_step": 1,
+          "epoch": 20000,
+          "w_1.0_fid": 29.04222494896044,
+          "_timestamp": 1755620170.508123
+        },
+        {
+          "_step": 2,
+          "epoch": 30000,
+          "w_1.0_fid": 18.592508442900396,
+          "_timestamp": 1755620423.6122453
+        },
+        {
+          "_step": 3,
+          "epoch": 40000,
+          "w_1.0_fid": 17.61488776433532,
+          "_timestamp": 1755620677.6679187
+        },
+        {
+          "_step": 4,
+          "epoch": 50000,
+          "w_1.0_fid": 17.227945513373356,
+          "_timestamp": 1755620942.3582911
+        },
+        {
+          "_step": 5,
+          "epoch": 60000,
+          "w_1.0_fid": 17.101283831934154,
+          "_timestamp": 1755621194.2125354
+        },
+        {
+          "_step": 6,
+          "epoch": 70000,
+          "w_1.0_fid": 17.317916080366842,
+          "_timestamp": 1755621451.5814703
+        },
+        {
+          "_step": 7,
+          "epoch": 80000,
+          "w_1.0_fid": 17.36652838391518,
+          "_timestamp": 1755621702.8976455
+        },
+        {
+          "_step": 8,
+          "epoch": 90000,
+          "w_1.0_fid": 17.53946960972229,
+          "_timestamp": 1755621955.075124
+        }
+      ]
+    },
+    {
+      "id": "kpf94d99",
+      "name": "XL_distillv_eval",
+      "url": "https://forge.coreweave.com/wandb/ct_training/consistency%20training/runs/kpf94d99",
+      "config": {
+        "model": "SiT-XL/2",
+        "exp_name": "XL_distillv",
+        "exp_group": "meanflow_eval",
+        "model_type": "meanflow",
+        "sample_method": "meanflow",
+        "vae": "ema",
+        "latent_size": 32,
+        "in_channels": 4,
+        "num_classes": 1000,
+        "global_batch_size": 256,
+        "t_r_schedule": "uniform",
+        "p_mean": -0.4,
+        "p_std": 0.1,
+        "p": 2,
+        "consistency_ratio": 0.25,
+        "delta_t": true,
+        "flip_t": true,
+        "sample_num": 50000,
+        "ws": [
+          1
+        ],
+        "two_step": false,
+        "global_seed": 0
+      },
+      "history": [
+        {
+          "_timestamp": 1755619960.7818449,
+          "_step": 0,
+          "epoch": 20000,
+          "w_1.0_fid": 63.66388445975349
+        },
+        {
+          "_timestamp": 1755620193.8801236,
+          "_step": 1,
+          "epoch": 40000,
+          "w_1.0_fid": 33.07105599786911
+        },
+        {
+          "_timestamp": 1755620424.274414,
+          "_step": 2,
+          "epoch": 60000,
+          "w_1.0_fid": 27.352203336262562
+        },
+        {
+          "_timestamp": 1755620658.5675635,
+          "_step": 3,
+          "epoch": 80000,
+          "w_1.0_fid": 25.9120131816029
+        },
+        {
+          "_timestamp": 1755620891.8343375,
+          "_step": 4,
+          "epoch": 100000,
+          "w_1.0_fid": 23.968171837439684
+        },
+        {
+          "_timestamp": 1755621124.8302264,
+          "_step": 5,
+          "epoch": 120000,
+          "w_1.0_fid": 24.239519240458492
+        },
+        {
+          "_timestamp": 1755621363.1282244,
+          "_step": 6,
+          "epoch": 140000,
+          "w_1.0_fid": 23.566229751218316
+        },
+        {
+          "_timestamp": 1755621596.4916654,
+          "_step": 7,
+          "epoch": 160000,
+          "w_1.0_fid": 23.255986341860194
+        },
+        {
+          "_timestamp": 1755621831.163692,
+          "_step": 8,
+          "epoch": 180000,
+          "w_1.0_fid": 23.4960366903245
+        },
+        {
+          "_timestamp": 1755622063.66699,
+          "_step": 9,
+          "epoch": 200000,
+          "w_1.0_fid": 22.719786311380744
+        },
+        {
+          "_timestamp": 1755622297.1775043,
+          "_step": 10,
+          "epoch": 220000,
+          "w_1.0_fid": 22.146489818718464
+        },
+        {
+          "_timestamp": 1755622532.730643,
+          "_step": 11,
+          "epoch": 240000,
+          "w_1.0_fid": 21.97216796336801
+        },
+        {
+          "_timestamp": 1755622766.0268478,
+          "_step": 12,
+          "epoch": 260000,
+          "w_1.0_fid": 20.78081023412051
+        },
+        {
+          "_timestamp": 1755622998.1684017,
+          "_step": 13,
+          "epoch": 280000,
+          "w_1.0_fid": 20.751924512904793
+        },
+        {
+          "_timestamp": 1755623230.434561,
+          "_step": 14,
+          "epoch": 300000,
+          "w_1.0_fid": 20.48894423862481
+        },
+        {
+          "_timestamp": 1755623461.0078268,
+          "_step": 15,
+          "epoch": 320000,
+          "w_1.0_fid": 19.966395816759245
+        },
+        {
+          "_timestamp": 1755623691.7981267,
+          "_step": 16,
+          "epoch": 340000,
+          "w_1.0_fid": 19.95526398159103
+        },
+        {
+          "_timestamp": 1755623923.1070328,
+          "_step": 17,
+          "epoch": 360000,
+          "w_1.0_fid": 20.112766003790796
+        },
+        {
+          "_timestamp": 1755624154.1178923,
+          "_step": 18,
+          "epoch": 380000,
+          "w_1.0_fid": 19.82054074836384
+        },
+        {
+          "_timestamp": 1755624385.2745547,
+          "_step": 19,
+          "epoch": 400000,
+          "w_1.0_fid": 19.571425357610224
+        }
+      ]
+    },
+    {
+      "id": "10fg4dfx",
+      "name": "B4_init_eval",
+      "url": "https://forge.coreweave.com/wandb/ct_training/consistency%20training/runs/10fg4dfx",
+      "config": {
+        "model": "SiT-B/4",
+        "exp_name": "B4_init",
+        "exp_group": "meanflow_eval",
+        "model_type": "meanflow",
+        "sample_method": "meanflow",
+        "vae": "ema",
+        "latent_size": 32,
+        "in_channels": 4,
+        "num_classes": 1000,
+        "global_batch_size": 512,
+        "t_r_schedule": "uniform",
+        "p_mean": -0.4,
+        "p_std": 0.1,
+        "p": 2,
+        "consistency_ratio": 0.25,
+        "delta_t": true,
+        "flip_t": false,
+        "sample_num": 50000,
+        "ws": [
+          1
+        ],
+        "two_step": false,
+        "global_seed": 0
+      },
+      "history": [
+        {
+          "_step": 0,
+          "epoch": 30,
+          "w_1.0_fid": 45.25707262998344,
+          "_timestamp": 1755623311.123749
+        },
+        {
+          "_step": 1,
+          "epoch": 40,
+          "w_1.0_fid": 40.39793066593643,
+          "_timestamp": 1755623494.8604114
+        },
+        {
+          "_step": 2,
+          "epoch": 50,
+          "w_1.0_fid": 38.581165666806044,
+          "_timestamp": 1755623680.6237872
+        },
+        {
+          "_step": 3,
+          "epoch": 60,
+          "w_1.0_fid": 37.68350496844971,
+          "_timestamp": 1755623866.8914251
+        },
+        {
+          "_step": 4,
+          "epoch": 70,
+          "w_1.0_fid": 37.06966674908921,
+          "_timestamp": 1755624052.7335007
+        },
+        {
+          "_step": 5,
+          "epoch": 80,
+          "w_1.0_fid": 36.397415925412815,
+          "_timestamp": 1755624238.8242457
+        },
+        {
+          "_step": 6,
+          "epoch": 90,
+          "w_1.0_fid": 36.055374512100855,
+          "_timestamp": 1755624425.7470775
+        },
+        {
+          "_step": 7,
+          "epoch": 100,
+          "w_1.0_fid": 35.86222672948702,
+          "_timestamp": 1755624611.64919
+        },
+        {
+          "_step": 8,
+          "epoch": 110,
+          "w_1.0_fid": 35.06385779002994,
+          "_timestamp": 1755624796.7373257
+        },
+        {
+          "_step": 9,
+          "epoch": 120,
+          "w_1.0_fid": 34.70542055261734,
+          "_timestamp": 1755624982.0733705
+        },
+        {
+          "_step": 10,
+          "epoch": 130,
+          "w_1.0_fid": 34.83998827144876,
+          "_timestamp": 1755625168.294886
+        },
+        {
+          "_step": 11,
+          "epoch": 140,
+          "w_1.0_fid": 35.02747916046786,
+          "_timestamp": 1755625354.1128294
+        },
+        {
+          "_step": 12,
+          "epoch": 150,
+          "w_1.0_fid": 34.658639210896354,
+          "_timestamp": 1755625539.650882
+        },
+        {
+          "_step": 13,
+          "epoch": 160,
+          "w_1.0_fid": 34.34716974378449,
+          "_timestamp": 1755625726.4076848
+        },
+        {
+          "_step": 14,
+          "epoch": 170,
+          "w_1.0_fid": 34.03294443777645,
+          "_timestamp": 1755625912.0169387
+        },
+        {
+          "_step": 15,
+          "epoch": 180,
+          "w_1.0_fid": 33.98696560515776,
+          "_timestamp": 1755626097.9987786
+        },
+        {
+          "_step": 16,
+          "epoch": 190,
+          "w_1.0_fid": 34.00840150515495,
+          "_timestamp": 1755626283.9300072
+        },
+        {
+          "_step": 17,
+          "epoch": 200,
+          "w_1.0_fid": 34.3533730887865,
+          "_timestamp": 1755626470.5392814
+        },
+        {
+          "_step": 18,
+          "epoch": 210,
+          "w_1.0_fid": 33.91661265510635,
+          "_timestamp": 1755626657.9477243
+        },
+        {
+          "_step": 19,
+          "epoch": 220,
+          "w_1.0_fid": 33.66414530136103,
+          "_timestamp": 1755626843.986187
+        },
+        {
+          "_step": 20,
+          "epoch": 230,
+          "w_1.0_fid": 33.752463415657985,
+          "_timestamp": 1755627029.5056489
+        },
+        {
+          "_step": 21,
+          "epoch": 240,
+          "w_1.0_fid": 34.03411815487692,
+          "_timestamp": 1755627215.1774564
+        },
+        {
+          "_step": 22,
+          "epoch": 250,
+          "w_1.0_fid": 33.27485741098633,
+          "_timestamp": 1755627401.7310152
+        },
+        {
+          "_step": 23,
+          "epoch": 260,
+          "w_1.0_fid": 33.46606753503829,
+          "_timestamp": 1755627587.9005067
+        },
+        {
+          "_step": 24,
+          "epoch": 270,
+          "w_1.0_fid": 33.664113792369164,
+          "_timestamp": 1755627772.9883924
+        },
+        {
+          "_step": 25,
+          "epoch": 280,
+          "w_1.0_fid": 33.448598660582036,
+          "_timestamp": 1755627958.8059998
+        },
+        {
+          "_step": 26,
+          "epoch": 290,
+          "w_1.0_fid": 34.07117254557721,
+          "_timestamp": 1755628145.131391
+        }
+      ]
+    },
+    {
+      "id": "29ah5zqh",
+      "name": "XL_init_eval",
+      "url": "https://forge.coreweave.com/wandb/ct_training/consistency%20training/runs/29ah5zqh",
+      "config": {
+        "model": "SiT-XL/2",
+        "exp_name": "XL_init",
+        "exp_group": "meanflow_eval",
+        "model_type": "meanflow",
+        "sample_method": "meanflow",
+        "vae": "ema",
+        "latent_size": 32,
+        "in_channels": 4,
+        "num_classes": 1000,
+        "global_batch_size": 128,
+        "t_r_schedule": "uniform",
+        "p_mean": -0.4,
+        "p_std": 0.1,
+        "p": 2,
+        "consistency_ratio": 0.25,
+        "delta_t": true,
+        "flip_t": true,
+        "sample_num": 50000,
+        "ws": [
+          1
+        ],
+        "two_step": false,
+        "global_seed": 0
+      },
+      "history": [
+        {
+          "epoch": 20000,
+          "w_1.0_fid": 39.618137744178625,
+          "_timestamp": 1755699510.3027647,
+          "_step": 0
+        },
+        {
+          "epoch": 30000,
+          "w_1.0_fid": 26.31617596894978,
+          "_timestamp": 1755699760.2013335,
+          "_step": 1
+        },
+        {
+          "epoch": 40000,
+          "w_1.0_fid": 26.832620671528048,
+          "_timestamp": 1755700017.3207068,
+          "_step": 2
+        },
+        {
+          "epoch": 50000,
+          "w_1.0_fid": 28.09097328900185,
+          "_timestamp": 1755700273.0949676,
+          "_step": 3
+        },
+        {
+          "epoch": 60000,
+          "w_1.0_fid": 29.06289389464962,
+          "_timestamp": 1755700528.9212418,
+          "_step": 4
+        },
+        {
+          "epoch": 70000,
+          "w_1.0_fid": 29.492450341368055,
+          "_timestamp": 1755700783.2134335,
+          "_step": 5
+        },
+        {
+          "epoch": 80000,
+          "w_1.0_fid": 29.6070838184246,
+          "_timestamp": 1755701038.6508636,
+          "_step": 6
+        },
+        {
+          "epoch": 90000,
+          "w_1.0_fid": 30.477019685076698,
+          "_timestamp": 1755701291.0538175,
+          "_step": 7
+        },
+        {
+          "epoch": 100000,
+          "w_1.0_fid": 30.258698391150517,
+          "_timestamp": 1755701543.783308,
+          "_step": 8
+        },
+        {
+          "epoch": 110000,
+          "w_1.0_fid": 29.561241924984586,
+          "_timestamp": 1755701795.4745922,
+          "_step": 9
+        }
+      ]
+    },
+    {
+      "id": "xep69kq0",
+      "name": "XL_rectified_noise05_gradnorm8_resume_eval",
+      "url": "https://forge.coreweave.com/wandb/ct_training/consistency%20training/runs/xep69kq0",
+      "config": {
+        "model": "SiT-XL/2",
+        "exp_name": "XL_rectified_noise05_gradnorm8_resume",
+        "exp_group": "meanflow_eval",
+        "model_type": "meanflow",
+        "sample_method": "meanflow",
+        "vae": "ema",
+        "latent_size": 32,
+        "in_channels": 4,
+        "num_classes": 1000,
+        "global_batch_size": 128,
+        "t_r_schedule": "uniform",
+        "p_mean": -0.4,
+        "p_std": 0.1,
+        "p": 2,
+        "consistency_ratio": 0.25,
+        "delta_t": true,
+        "flip_t": true,
+        "sample_num": 50000,
+        "ws": [
+          1
+        ],
+        "two_step": false,
+        "global_seed": 0
+      },
+      "history": [
+        {
+          "_step": 0,
+          "epoch": 30000,
+          "w_1.0_fid": 19.859524123466258,
+          "_timestamp": 1755699549.5602083
+        },
+        {
+          "_step": 1,
+          "epoch": 40000,
+          "w_1.0_fid": 19.642698792070632,
+          "_timestamp": 1755699802.1200802
+        },
+        {
+          "_step": 2,
+          "epoch": 50000,
+          "w_1.0_fid": 19.63208596237797,
+          "_timestamp": 1755700054.8960383
+        },
+        {
+          "_step": 3,
+          "epoch": 60000,
+          "w_1.0_fid": 20.532449839987123,
+          "_timestamp": 1755700313.7522745
+        },
+        {
+          "_step": 4,
+          "epoch": 70000,
+          "w_1.0_fid": 20.46720612108618,
+          "_timestamp": 1755700559.9094303
+        },
+        {
+          "_step": 5,
+          "epoch": 80000,
+          "w_1.0_fid": 20.980257960386552,
+          "_timestamp": 1755700813.664142
+        },
+        {
+          "_step": 6,
+          "epoch": 90000,
+          "w_1.0_fid": 21.897903267180027,
+          "_timestamp": 1755701066.9074788
+        }
+      ]
+    },
+    {
+      "id": "zwofpiel",
+      "name": "XL_rectified_noise05_resume_ema_eval",
+      "url": "https://forge.coreweave.com/wandb/ct_training/consistency%20training/runs/zwofpiel",
+      "config": {
+        "model": "SiT-XL/2",
+        "exp_name": "XL_rectified_noise05_resume_ema",
+        "exp_group": "meanflow_eval",
+        "model_type": "meanflow",
+        "sample_method": "meanflow",
+        "vae": "ema",
+        "latent_size": 32,
+        "in_channels": 4,
+        "num_classes": 1000,
+        "global_batch_size": 128,
+        "t_r_schedule": "uniform",
+        "p_mean": -0.4,
+        "p_std": 0.1,
+        "p": 2,
+        "consistency_ratio": 0.25,
+        "delta_t": true,
+        "flip_t": true,
+        "sample_num": 50000,
+        "ws": [
+          1
+        ],
+        "two_step": false,
+        "global_seed": 0
+      },
+      "history": [
+        {
+          "_step": 0,
+          "epoch": 30000,
+          "w_1.0_fid": 19.89223751029658,
+          "_timestamp": 1755792044.6624339
+        }
+      ]
+    },
+    {
+      "id": "oey9onfp",
+      "name": "XL_rectified_noise05_resume_ema_eval",
+      "url": "https://forge.coreweave.com/wandb/ct_training/consistency%20training/runs/oey9onfp",
+      "config": {
+        "model": "SiT-XL/2",
+        "exp_name": "XL_rectified_noise05_resume_ema",
+        "exp_group": "meanflow_eval",
+        "model_type": "meanflow",
+        "sample_method": "meanflow",
+        "vae": "ema",
+        "latent_size": 32,
+        "in_channels": 4,
+        "num_classes": 1000,
+        "global_batch_size": 128,
+        "t_r_schedule": "uniform",
+        "p_mean": -0.4,
+        "p_std": 0.1,
+        "p": 2,
+        "consistency_ratio": 0.25,
+        "delta_t": true,
+        "flip_t": true,
+        "sample_num": 50000,
+        "ws": [
+          1
+        ],
+        "two_step": false,
+        "global_seed": 0
+      },
+      "history": [
+        {
+          "_step": 0,
+          "epoch": 30000,
+          "w_1.0_fid": 19.88432449352507,
+          "_timestamp": 1755792932.6037872
+        },
+        {
+          "_step": 1,
+          "epoch": 40000,
+          "w_1.0_fid": 19.085729253606132,
+          "_timestamp": 1755793354.2842066
+        },
+        {
+          "_step": 2,
+          "epoch": 50000,
+          "w_1.0_fid": 19.440137295052637,
+          "_timestamp": 1755793785.034931
+        },
+        {
+          "_step": 3,
+          "epoch": 60000,
+          "w_1.0_fid": 19.986846602585786,
+          "_timestamp": 1755794218.9868429
+        },
+        {
+          "_step": 4,
+          "epoch": 70000,
+          "w_1.0_fid": 19.976800812829026,
+          "_timestamp": 1755794650.373322
+        },
+        {
+          "_step": 5,
+          "epoch": 80000,
+          "w_1.0_fid": 20.61805524173451,
+          "_timestamp": 1755795083.4193444
+        },
+        {
+          "_step": 6,
+          "epoch": 90000,
+          "w_1.0_fid": 20.85807921397509,
+          "_timestamp": 1755795524.9675071
+        },
+        {
+          "_step": 7,
+          "epoch": 100000,
+          "w_1.0_fid": 20.63738169416689,
+          "_timestamp": 1755795954.5762086
+        },
+        {
+          "_step": 8,
+          "epoch": 110000,
+          "w_1.0_fid": 21.146052927450057,
+          "_timestamp": 1755796388.302119
+        },
+        {
+          "_step": 9,
+          "epoch": 120000,
+          "w_1.0_fid": 20.565431086170236,
+          "_timestamp": 1755796824.967777
+        },
+        {
+          "_step": 10,
+          "epoch": 130000,
+          "w_1.0_fid": 20.429210022117502,
+          "_timestamp": 1755797258.0940542
+        },
+        {
+          "_step": 11,
+          "epoch": 140000,
+          "w_1.0_fid": 20.09998878005092,
+          "_timestamp": 1755797681.3070662
+        },
+        {
+          "_step": 12,
+          "epoch": 150000,
+          "w_1.0_fid": 20.54923000171192,
+          "_timestamp": 1755798101.505514
+        }
+      ]
+    },
+    {
+      "id": "qzgspdks",
+      "name": "XL_rectified_noiserandom_resume_w25_eval",
+      "url": "https://forge.coreweave.com/wandb/ct_training/consistency%20training/runs/qzgspdks",
+      "config": {
+        "model": "SiT-XL/2",
+        "exp_name": "XL_rectified_noiserandom_resume_w25",
+        "exp_group": "meanflow_eval",
+        "model_type": "meanflow",
+        "sample_method": "meanflow",
+        "vae": "ema",
+        "latent_size": 32,
+        "in_channels": 4,
+        "num_classes": 1000,
+        "global_batch_size": 128,
+        "t_r_schedule": "uniform",
+        "p_mean": -0.4,
+        "p_std": 0.1,
+        "p": 2,
+        "consistency_ratio": 0.25,
+        "delta_t": true,
+        "flip_t": true,
+        "sample_num": 50000,
+        "ws": [
+          1
+        ],
+        "two_step": false,
+        "global_seed": 0
+      },
+      "history": [
+        {
+          "_timestamp": 1755808805.2132108,
+          "_step": 0,
+          "epoch": 70000,
+          "w_1.0_fid": 10.964611544352124
+        }
+      ]
+    },
+    {
+      "id": "0s8iqfbe",
+      "name": "RE_resume_w25_eval",
+      "url": "https://forge.coreweave.com/wandb/ct_training/consistency%20training/runs/0s8iqfbe",
+      "config": {
+        "model": "SiT-XL/2",
+        "exp_name": "RE_resume_w25",
+        "exp_group": "meanflow_eval",
+        "model_type": "meanflow",
+        "sample_method": "meanflow",
+        "vae": "ema",
+        "latent_size": 32,
+        "in_channels": 4,
+        "num_classes": 1000,
+        "global_batch_size": 128,
+        "t_r_schedule": "uniform",
+        "p_mean": -0.4,
+        "p_std": 0.1,
+        "p": 2,
+        "consistency_ratio": 0.25,
+        "delta_t": true,
+        "flip_t": true,
+        "sample_num": 50000,
+        "ws": [
+          1
+        ],
+        "two_step": false,
+        "global_seed": 0
+      },
+      "history": [
+        {
+          "w_1.0_fid": 20.515466021371765,
+          "_timestamp": 1757084268.8582864,
+          "_step": 0,
+          "epoch": 160000
+        }
+      ]
+    }
+  ]
+}

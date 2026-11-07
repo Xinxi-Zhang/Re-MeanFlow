@@ -6,6 +6,13 @@ training on saved rectified pairs, plain flow matching, pair generation,
 VAE preprocessing, and the original sampling/evaluation utilities.
 The root-level code is the separate EDM2 implementation.
 
+## Recorded experiments
+
+The [ImageNet 256 SiT run log](experiments/README.md) records the W&B baseline
+comparison, best and last FIDs, checkpoint labels, training configurations,
+and links to the source runs. CSV and JSON exports include all 49 SiT runs
+with FID measurements from the project audit on 2026-11-07.
+
 ## Entry points
 
 | File | Purpose |
